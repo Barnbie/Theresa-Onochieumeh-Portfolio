@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appsolute Management Console - Product Design Case Study | Theresa Onochieumeh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Martel Sans', 'Segoe UI', sans-serif; background: #ffffff; color: #1a1a1a; line-height: 1.6; overflow-x: hidden; }
+
+        nav { position: fixed; top: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); padding: 1.5rem 5%; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; background: linear-gradient(135deg, #ff1493, #1e3a8a); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+        nav ul { list-style: none; display: flex; gap: 3rem; }
+        nav a { color: #fff; text-decoration: none; transition: color 0.3s; font-weight: 500; }
+        nav a:hover, nav a.active { color: #ff1493; }
+
+        .hero { padding: 120px 5% 80px; background: linear-gradient(135deg, #0a1a0a 0%, #0d2e0d 30%, #1a5c1a 55%, #0d2e0d 80%, #0a1a0a 100%); color: white; text-align: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 40%, rgba(34,197,94,0.25) 0%, transparent 50%), radial-gradient(circle at 80% 60%, rgba(22,163,74,0.2) 0%, transparent 50%), radial-gradient(circle at 50% 10%, rgba(74,222,128,0.15) 0%, transparent 40%); }
+        .hero-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 800; letter-spacing: -2px; }
+        .hero p { font-size: 1.4rem; margin-bottom: 3rem; opacity: 0.95; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .project-meta { display: flex; justify-content: center; gap: 4rem; margin-top: 3rem; flex-wrap: wrap; }
+        .meta-item { text-align: center; }
+        .meta-label { font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .meta-value { font-size: 1.1rem; font-weight: 600; }
+        .hero-image { margin-top: 4rem; padding: 0 5%; }
+        .placeholder-hero { width: 100%; max-width: 1200px; height: 600px; margin: 0 auto; background: rgba(255,255,255,0.08); border-radius: 20px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(255,255,255,0.2); backdrop-filter: blur(10px); overflow: hidden; }
+        .placeholder-hero img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+
+        .section-title { font-size: 2.5rem; margin-bottom: 1rem; color: #16a34a; font-weight: 700; letter-spacing: -1px; }
+        .section-subtitle { font-size: 1.2rem; color: #666; margin-bottom: 3rem; max-width: 800px; line-height: 1.8; }
+
+        .content-section { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
+        .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; margin-top: 3rem; }
+        .overview-card { background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); padding: 2.5rem; border-radius: 20px; border-left: 4px solid #16a34a; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s; }
+        .overview-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(22,163,74,0.12); }
+        .overview-card h3 { color: #16a34a; margin-bottom: 1rem; font-size: 1.5rem; }
+        .overview-card p { color: #555; line-height: 1.8; }
+
+        .design-goals { padding: 100px 5%; background: #f8f9fa; }
+        .goals-container { max-width: 1400px; margin: 0 auto; }
+        .goals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+        .goal-card { background: white; padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; }
+        .goal-card:hover { border-color: #16a34a; transform: translateY(-10px); box-shadow: 0 15px 40px rgba(22,163,74,0.15); }
+        .goal-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; }
+        .goal-card h3 { color: #16a34a; margin-bottom: 1rem; font-size: 1.4rem; font-weight: 700; }
+        .goal-card p { color: #555; line-height: 1.8; }
+
+        .design-process { padding: 100px 5%; background: white; }
+        .process-container { max-width: 1400px; margin: 0 auto; }
+        .process-placeholder { width: 100%; max-width: 1000px; height: 550px; margin: 3rem auto; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .process-placeholder img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+
+        .challenge-solution { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 100px 5%; }
+        .challenge-solution-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 4rem; }
+        .challenge-box, .solution-box { background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .challenge-box h2, .solution-box h2 { color: #16a34a; margin-bottom: 1.5rem; font-size: 2.5rem; }
+        .challenge-box p, .solution-box p { color: #555; line-height: 1.9; font-size: 1.1rem; margin-bottom: 1.5rem; }
+        .challenge-box ul, .solution-box ul { margin-top: 1.5rem; list-style: none; }
+        .challenge-box li, .solution-box li { padding: 0.8rem 0; padding-left: 2rem; position: relative; color: #555; line-height: 1.7; }
+        .challenge-box li::before { content: '✗'; position: absolute; left: 0; color: #ff4757; font-weight: bold; font-size: 1.2rem; }
+        .solution-box li::before { content: '✓'; position: absolute; left: 0; color: #16a34a; font-weight: bold; font-size: 1.2rem; }
+
+        .user-personas { padding: 100px 5%; background: white; }
+        .personas-container { max-width: 1400px; margin: 0 auto; }
+        .personas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 3rem; margin-top: 3rem; }
+        .persona-card { background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 20px; padding: 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 1px solid #e9ecef; }
+        .persona-header { display: flex; gap: 2rem; margin-bottom: 2rem; align-items: center; }
+        .persona-image { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem; flex-shrink: 0; }
+        .persona-info h3 { color: #16a34a; font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .persona-info .persona-role { color: #666; font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 600; }
+        .persona-info .persona-meta { color: #999; font-size: 0.95rem; }
+        .persona-section { margin-top: 2rem; }
+        .persona-section h4 { color: #0d2e0d; margin-bottom: 1rem; font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .persona-section h4::before { content: ''; width: 4px; height: 20px; background: #16a34a; border-radius: 2px; }
+        .persona-section ul { list-style: none; padding: 0; }
+        .persona-section li { padding: 0.6rem 0; padding-left: 1.5rem; position: relative; color: #555; line-height: 1.7; }
+        .persona-section li::before { content: '•'; position: absolute; left: 0; color: #16a34a; font-weight: bold; font-size: 1.5rem; }
+        .persona-quote { background: white; padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem; border-left: 4px solid #16a34a; font-style: italic; color: #666; line-height: 1.8; }
+
+        .empathy-mapping { padding: 100px 5%; background: #f8f9fa; }
+        .empathy-container { max-width: 1200px; margin: 0 auto; }
+        .empathy-map { background: white; border-radius: 20px; padding: 3rem; margin-top: 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
+        .empathy-header { text-align: center; margin-bottom: 3rem; }
+        .empathy-header h3 { color: #16a34a; font-size: 2rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .empathy-header p { color: #666; }
+        .empathy-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2rem; position: relative; min-height: 600px; }
+        .empathy-center-image { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); display: flex; align-items: center; justify-content: center; font-size: 5rem; box-shadow: 0 10px 40px rgba(22,163,74,0.3); border: 8px solid white; z-index: 10; }
+        .empathy-quadrant { background: #f8f9fa; padding: 2rem; border-radius: 15px; border: 2px solid #e9ecef; display: flex; flex-direction: column; }
+        .empathy-quadrant.says { grid-column: 1; grid-row: 1; }
+        .empathy-quadrant.thinks { grid-column: 2; grid-row: 1; }
+        .empathy-quadrant.does { grid-column: 1; grid-row: 2; }
+        .empathy-quadrant.feels { grid-column: 2; grid-row: 2; }
+        .empathy-quadrant h4 { margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 700; }
+        .empathy-quadrant.says h4 { color: #16a34a; }
+        .empathy-quadrant.thinks h4 { color: #0d2e0d; }
+        .empathy-quadrant.does h4 { color: #dc2626; }
+        .empathy-quadrant.feels h4 { color: #d97706; }
+        .empathy-quadrant ul { list-style: none; padding: 0; }
+        .empathy-quadrant li { padding: 0.6rem 0; color: #555; line-height: 1.6; padding-left: 1.5rem; position: relative; font-size: 0.95rem; }
+        .empathy-quadrant li::before { content: '→'; position: absolute; left: 0; color: #999; }
+
+        .user-flow { padding: 100px 5%; background: white; }
+        .flow-container { max-width: 800px; margin: 0 auto; }
+        .placeholder-flow { width: 100%; height: 550px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 25px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .placeholder-flow img { width: 100%; height: 100%; object-fit: cover; border-radius: 25px; }
+        .flow-description { max-width: 800px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .flow-description h3 { color: #16a34a; margin-bottom: 1rem; font-weight: 700; }
+        .flow-description p { color: #555; line-height: 1.8; }
+
+        .design-system { padding: 100px 5%; background: #f8f9fa; }
+        .design-container { max-width: 1400px; margin: 0 auto; }
+        .colors-section, .typography-section { margin: 4rem 0; }
+        .colors-section h3, .typography-section h3 { font-size: 2.5rem; margin-bottom: 1rem; color: #1a1a1a; position: relative; padding-bottom: 1rem; font-weight: 700; }
+        .colors-section h3::after, .typography-section h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 80px; height: 4px; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); border-radius: 2px; }
+        .colors-section > p, .typography-section > p { color: #666; margin-bottom: 2rem; font-size: 1.1rem; }
+        .colors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .color-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .color-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+        .color-preview { height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem; }
+        .color-info { padding: 1.5rem; text-align: center; }
+        .color-name { font-weight: 700; margin-bottom: 0.5rem; color: #1a1a1a; font-size: 1.1rem; }
+        .color-usage { color: #666; font-size: 0.85rem; margin-top: 0.5rem; }
+        .typography-showcase { background: white; padding: 3rem; border-radius: 15px; margin-top: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+        .key-features { padding: 100px 5%; background: white; }
+        .features-container { max-width: 1400px; margin: 0 auto; }
+        .feature-item { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-bottom: 6rem; align-items: center; }
+        .feature-item:nth-child(even) { direction: rtl; }
+        .feature-item:nth-child(even) > * { direction: ltr; }
+        .feature-text h3 { font-size: 2rem; color: #16a34a; margin-bottom: 1rem; font-weight: 700; }
+        .feature-text p { color: #555; line-height: 1.8; font-size: 1.1rem; }
+        .placeholder-feature { width: 100%; height: 900px; border-radius: 15px; overflow: hidden; background: linear-gradient(135deg, #f0fdf4, #dcfce7); display: flex; align-items: center; justify-content: center; }
+        .placeholder-feature img { width: 100%; height: 100%; padding: 6rem; object-fit: cover; border-radius: 15px; }
+
+        /* UI SCREENS */
+        .ui-screens { padding: 100px 5%; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); }
+        .screens-container { max-width: 1400px; margin: 0 auto; }
+        .breakpoint-row { margin-bottom: 5rem; }
+        .breakpoint-label { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2rem; }
+        .breakpoint-badge { background: #16a34a; color: white; font-size: 0.85rem; font-weight: 700; padding: 0.45rem 1.2rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
+        .breakpoint-desc { color: #888; font-size: 0.95rem; }
+        .breakpoint-line { flex: 1; height: 1px; background: #ddd; }
+        .screens-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .screen-card { background: F1F8FF; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
+        .screen-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(22,163,74,0.15); }
+        .frame-web { width: 100%; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-radius: 8px; border: 1.5px solid #d1fae5; overflow: hidden; margin-bottom: 0.8rem; }
+        .frame-tablet { width: 100%; aspect-ratio: 4 / 5.5; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-radius: 8px; border: 1.5px solid #d1fae5; overflow: hidden; margin-bottom: 0.8rem; }
+        .frame-phone-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 0.8rem; }
+        .frame-phone { width: 55%; aspect-ratio: 9 / 22; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-radius: 14px; border: 1.5px solid #d1fae5; overflow: hidden; }
+        .frame-web img, .frame-tablet img, .frame-phone img { width: 100%; height: 100%; object-fit: cover; }
+        .screen-name { text-align: center; font-weight: 600; color: #555; font-size: 0.9rem; }
+
+        .outcomes { padding: 100px 5%; background: white; }
+        .outcomes-container { max-width: 1000px; margin: 0 auto; text-align: center; }
+        .outcomes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 3rem; margin: 4rem 0; }
+        .outcome-stat { padding: 2rem; }
+        .outcome-number { font-size: 4rem; font-weight: 800; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
+        .outcome-label { color: #555; font-size: 1.1rem; }
+        .reflection { background: #f8f9fa; padding: 3rem; border-radius: 20px; margin-top: 4rem; border-left: 4px solid #16a34a; text-align: left; }
+        .reflection h3 { color: #16a34a; margin-bottom: 1.5rem; font-size: 2rem; font-weight: 700; }
+        .reflection p { color: #555; line-height: 1.9; font-size: 1.1rem; }
+
+        .cta-section { padding: 80px 5%; background: linear-gradient(135deg, #0a1a0a 0%, #0d2e0d 30%, #1a5c1a 55%, #0d2e0d 80%, #0a1a0a 100%); color: white; text-align: center; }
+        .cta-content { max-width: 800px; margin: 0 auto; }
+        .cta-section h2 { font-size: 3rem; margin-bottom: 1rem; font-weight: 700; }
+        .cta-section p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95; }
+        .cta-buttons { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 1.2rem 3rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: all 0.3s; display: inline-block; }
+        .btn-primary { background: white; color: #16a34a; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
+        .btn-secondary:hover { background: white; color: #16a34a; }
+
+        footer { padding: 3rem 5%; background: #111111; border-top: 1px solid rgba(255,255,255,0.1); }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; }
+        .footer-section h3 { color: #ff1493; margin-bottom: 1rem; }
+        .footer-section p { color: #808080; }
+        .footer-section a { color: #808080; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: color 0.3s; }
+        .footer-section a:hover { color: #ff1493; }
+
+        @media (max-width: 900px) {
+            .screens-row { grid-template-columns: repeat(2, 1fr); }
+            .personas-grid { grid-template-columns: 1fr; }
+            .challenge-solution-content { grid-template-columns: 1fr; }
+            .feature-item { grid-template-columns: 1fr; gap: 2rem; }
+            .feature-item:nth-child(even) { direction: ltr; }
+            .empathy-grid { grid-template-columns: 1fr; grid-template-rows: auto; min-height: auto; }
+            .empathy-center-image { position: relative; top: auto; left: auto; transform: none; margin: 2rem auto; }
+            .empathy-quadrant.says, .empathy-quadrant.thinks, .empathy-quadrant.does, .empathy-quadrant.feels { grid-column: 1; grid-row: auto; }
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            nav ul { gap: 1.5rem; }
+        }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <a href="work.html" class="logo">Theresa .O. Onochieumeh</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html" class="active">Work</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Appsolute Management Console</h1>
+        <p>A Web-Based SaaS Dashboard That Helps Fintechs and Microfinance Banks Manage All Their Services in One Place.</p>
+        <div class="project-meta">
+            <div class="meta-item"><div class="meta-label">Role</div><div class="meta-value">Product Designer</div></div>
+            <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value">Web Application</div></div>
+            <div class="meta-item"><div class="meta-label">Platform</div><div class="meta-value">Desktop, Tablet, Mobile</div></div>
+            <div class="meta-item"><div class="meta-label">Tools</div><div class="meta-value">Figma</div></div>
+            <div class="meta-item"><div class="meta-label">Frames</div><div class="meta-value">43 Responsive Frames</div></div>
+        </div>
+    </div>
+    <div class="hero-image">
+        <div class="placeholder-hero"><img src="images/appsolute-hero.png" alt="Appsolute Management Console Dashboard"></div>
+    </div>
+</section>
+
+<section class="content-section">
+    <h2 class="section-title">Project Overview</h2>
+    <p class="section-subtitle">Appsolute is a fintech company that builds and manages mobile applications for microfinance banks, fintechs and corporations. This management console is an internal web dashboard where their clients can log in and manage everything from cloud hosting and SMS credits to subscriptions and payments all in one place.</p>
+    <div class="overview-grid">
+        <div class="overview-card fade-in">
+            <h3>What is the Appsolute Console?</h3>
+            <p>It is an internal management portal that Appsolute built for their clients. When a microfinance bank or fintech company uses Appsolute's services, they get access to this dashboard where they can see the status of all their active services, renew subscriptions before they expire, top up SMS credits, track usage and manage payments without having to call or email anyone.</p>
+        </div>
+        <div class="overview-card fade-in">
+            <h3>Why It Was Needed</h3>
+            <p>Before this, clients had no central place to see what was expiring or what they owed. Things like cloud hosting renewals and SMS top-ups were handled manually which meant delays, confusion and potential service interruptions. The goal was to give clients full visibility and control over everything through a clean self-service portal.</p>
+        </div>
+        <div class="overview-card fade-in">
+            <h3>My Role</h3>
+            <p>I was the Product Designer for this project. I designed the full web application from login through to each feature module, across three responsive breakpoints for desktop, tablet and mobile. I also designed all the empty states so the dashboard communicates clearly even for brand new clients who have not subscribed to anything yet.</p>
+        </div>
+    </div>
+</section>
+
+<section class="design-goals">
+    <div class="goals-container">
+        <h2 class="section-title">Design Goals</h2>
+        <p class="section-subtitle">What I was trying to achieve with every design decision in this project.</p>
+        <div class="goals-grid">
+            <div class="goal-card fade-in">
+                <div class="goal-icon">📊</div>
+                <h3>Everything at a Glance</h3>
+                <p>The dashboard needed to tell the client the most important things the moment they logged in. What is expiring, what is low, what needs attention. No digging around required.</p>
+            </div>
+            <div class="goal-card fade-in">
+                <div class="goal-icon">🔄</div>
+                <h3>Self-Service Without Support</h3>
+                <p>Clients should be able to renew a subscription, top up SMS units or change their plan entirely without having to contact the Appsolute team. Everything should be doable from within the portal.</p>
+            </div>
+            <div class="goal-card fade-in">
+                <div class="goal-icon">📱</div>
+                <h3>Fully Responsive</h3>
+                <p>This is a web app for business use but clients still need to check on things from their phone or tablet. Every single screen was designed for desktop, tablet and mobile.</p>
+            </div>
+            <div class="goal-card fade-in">
+                <div class="goal-icon">🧭</div>
+                <h3>Easy Navigation</h3>
+                <p>The sidebar needed to be clear and organized. It can expand to show full labels or collapse to just icons. Getting to any section should never take more than one click from anywhere in the app.</p>
+            </div>
+            <div class="goal-card fade-in">
+                <div class="goal-icon">⚠️</div>
+                <h3>Proactive Alerts</h3>
+                <p>The system should warn clients before things go wrong. Low SMS balance, subscription expiring soon, payment failed. All of these should surface as clear, visible alerts that are hard to miss.</p>
+            </div>
+            <div class="goal-card fade-in">
+                <div class="goal-icon">📋</div>
+                <h3>Clear Empty States</h3>
+                <p>A new client who has not subscribed to anything yet should still have a good experience. Every empty state was designed with a clear message and a direct call to action to get started.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="design-process">
+    <div class="process-container">
+        <h2 class="section-title">Design Process</h2>
+        <p class="section-subtitle">I followed a structured process from understanding how Appsolute's services work to delivering a fully responsive design across all modules.</p>
+        <div class="process-placeholder"><img src="images/design-process-appsolute.png" alt="Design Process"></div>
+    </div>
+</section>
+
+<section class="challenge-solution">
+    <div class="challenge-solution-content">
+        <div class="challenge-box fade-in">
+            <h2>The Challenge</h2>
+            <p>Designing a B2B management console comes with its own set of problems:</p>
+            <ul>
+                <li>Clients manage multiple services at once so there was a real risk of the dashboard becoming cluttered and overwhelming</li>
+                <li>Different services like cloud hosting, SMS and maintenance each have different subscription logic, billing cycles and management options</li>
+                <li>The sidebar navigation had to work well whether expanded with labels or collapsed to icons across all screen sizes</li>
+                <li>Empty states needed to be just as useful as the filled states for clients who are just getting started</li>
+                <li>Designing 43 responsive frames consistently across three breakpoints as a single designer</li>
+                <li>Data heavy screens like SMS analytics and subscription history needed to be readable and scannable at a glance</li>
+            </ul>
+        </div>
+        <div class="solution-box fade-in">
+            <h2>The Solution</h2>
+            <p>Here is how I tackled each challenge:</p>
+            <ul>
+                <li>Designed the dashboard with a clear visual hierarchy that surfaces the most urgent information first, subscriptions expiring soon and low balances appear at the top</li>
+                <li>Built each service module as its own self-contained section so cloud hosting, SMS and maintenance all feel consistent but have their own specific flows and details</li>
+                <li>Designed the sidebar with two clear states, expanded with full text labels and collapsed to icon-only mode, both work perfectly on all screen sizes</li>
+                <li>Every empty state has a descriptive message and a direct action button so new clients are never left staring at a blank page</li>
+                <li>Used green as the primary color with red for alerts and warnings to create a clear visual language for healthy vs at-risk states</li>
+                <li>Tables and charts use consistent formatting throughout so once a client understands one section, every other section feels familiar</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="user-personas">
+    <div class="personas-container">
+        <h2 class="section-title">User Personas</h2>
+        <p class="section-subtitle">The two types of people who would be logging into this portal regularly.</p>
+        <div class="personas-grid">
+            <div class="persona-card fade-in">
+                <div class="persona-header">
+                    <div class="persona-image">👩‍💼</div>
+                    <div class="persona-info">
+                        <h3>Chioma Okonkwo</h3>
+                        <div class="persona-role">Operations Manager at a Microfinance Bank</div>
+                        <div class="persona-meta">42 years old • Lagos</div>
+                    </div>
+                </div>
+                <div class="persona-section">
+                    <h4>Motivations</h4>
+                    <ul>
+                        <li>Wants to make sure nothing expires or runs out without warning</li>
+                        <li>Needs a quick way to check service status without calling the vendor</li>
+                        <li>Wants to download invoices and payment receipts easily for accounting</li>
+                        <li>Needs to justify renewals and top-ups to management with clear data</li>
+                    </ul>
+                </div>
+                <div class="persona-section">
+                    <h4>Behaviors</h4>
+                    <ul>
+                        <li>Logs in from her laptop at her desk most of the time</li>
+                        <li>Checks the dashboard at the start of the week to see what needs attention</li>
+                        <li>Uses the subscription history and payment records for monthly reporting</li>
+                        <li>Occasionally checks on her phone when she is out of the office</li>
+                    </ul>
+                </div>
+                <div class="persona-section">
+                    <h4>Pain Points</h4>
+                    <ul>
+                        <li>Services have expired before because there was no system to track renewal dates</li>
+                        <li>Had to call or email Appsolute every time she needed to renew or top up anything</li>
+                        <li>SMS balance ran out mid-campaign because nobody noticed the low balance in time</li>
+                        <li>Getting invoices for accounting required chasing the vendor team</li>
+                    </ul>
+                </div>
+                <div class="persona-quote">"I just need to be able to log in and know at a glance that everything is running. If something is about to expire or run low, I want to see it immediately, not find out when something has already stopped working."</div>
+            </div>
+
+            <div class="persona-card fade-in">
+                <div class="persona-header">
+                    <div class="persona-image">👨‍💻</div>
+                    <div class="persona-info">
+                        <h3>Biodun Adeyemi</h3>
+                        <div class="persona-role">IT Manager at a Fintech Company</div>
+                        <div class="persona-meta">35 years old • Abuja</div>
+                    </div>
+                </div>
+                <div class="persona-section">
+                    <h4>Motivations</h4>
+                    <ul>
+                        <li>Wants detailed data on SMS delivery rates and usage trends</li>
+                        <li>Needs to monitor cloud hosting resources to know when to upgrade</li>
+                        <li>Cares about having full control over auto-renewal settings</li>
+                        <li>Wants to export usage reports for internal performance reviews</li>
+                    </ul>
+                </div>
+                <div class="persona-section">
+                    <h4>Behaviors</h4>
+                    <ul>
+                        <li>Uses the portal regularly from both desktop and tablet</li>
+                        <li>Goes deep into analytics and usage history sections</li>
+                        <li>Compares current and past subscription periods to spot trends</li>
+                        <li>Manages the portal on behalf of multiple stakeholders in his company</li>
+                    </ul>
+                </div>
+                <div class="persona-section">
+                    <h4>Pain Points</h4>
+                    <ul>
+                        <li>Had no visibility into how much of their cloud storage and bandwidth was being used</li>
+                        <li>Could not easily pull usage data for reports without requesting it from Appsolute</li>
+                        <li>Wanted to set up auto-renewal but had no way to manage or verify it was enabled</li>
+                        <li>Found it difficult to compare plan options side by side before making a decision</li>
+                    </ul>
+                </div>
+                <div class="persona-quote">"The thing I needed most was visibility. I want to see the numbers, the trends and the usage data clearly. I should not have to ask anyone for a report when there is a dashboard right in front of me."</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="empathy-mapping">
+    <div class="empathy-container">
+        <h2 class="section-title">Empathy Mapping</h2>
+        <p class="section-subtitle">Getting into the mindset of an operations manager who needs to keep all her services running without disruption.</p>
+        <div class="empathy-map fade-in">
+            <div class="empathy-header">
+                <h3>Chioma, The Operations Manager</h3>
+                <p>Understanding what she is dealing with when managing external services for her organization</p>
+            </div>
+            <div class="empathy-grid">
+                <div class="empathy-center-image">👩‍💼</div>
+                <div class="empathy-quadrant says">
+                    <h4>💬 Says</h4>
+                    <ul>
+                        <li>"When does our cloud hosting expire again?"</li>
+                        <li>"Who do I contact to top up our SMS?"</li>
+                        <li>"Why didn't we get a warning before this ran out?"</li>
+                        <li>"I need that invoice for December for accounts"</li>
+                        <li>"Can we see how much SMS we are using each month?"</li>
+                    </ul>
+                </div>
+                <div class="empathy-quadrant thinks">
+                    <h4>💭 Thinks</h4>
+                    <ul>
+                        <li>I should not have to chase anyone to renew a subscription</li>
+                        <li>If only I could see all of this in one place</li>
+                        <li>What happens if we run out of SMS during a campaign?</li>
+                        <li>I hope we are not paying for resources we are not using</li>
+                        <li>There must be a better way to manage this</li>
+                    </ul>
+                </div>
+                <div class="empathy-quadrant does">
+                    <h4>🏃 Does</h4>
+                    <ul>
+                        <li>Sets calendar reminders for subscription renewal dates</li>
+                        <li>Emails the vendor team to request invoices and receipts</li>
+                        <li>Checks SMS balance manually before running campaigns</li>
+                        <li>Tracks service statuses in a spreadsheet as a workaround</li>
+                        <li>Escalates service disruptions to management after the fact</li>
+                    </ul>
+                </div>
+                <div class="empathy-quadrant feels">
+                    <h4>❤️ Feels</h4>
+                    <ul>
+                        <li>Relieved when she can see everything is green and active</li>
+                        <li>Stressed when a service is close to expiry with no clear renewal path</li>
+                        <li>Frustrated by how manual the whole process has been</li>
+                        <li>Confident when she has data to back up her decisions</li>
+                        <li>Embarrassed when a service disruption catches her off guard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="user-flow">
+    <div class="flow-container">
+        <h2 class="section-title">User Flow</h2>
+        <p class="section-subtitle">How a client moves through the console from logging in to completing any task.</p>
+        <div class="placeholder-flow"><img src="images/userflow-appsolute.png" alt="User Flow Appsolute Management Console"></div>
+        <div class="flow-description">
+            <h3>How the Console Works:</h3>
+            <p>
+                1. <strong>Login:</strong> Client logs in with their company email and password. Clean, focused screen with a remember me option and register link for new clients.<br><br>
+                2. <strong>Dashboard:</strong> Shows cloud hosting status, maintenance service status, database size, SMS balance, USSD sessions, SMS and USSD usage charts, a subscription timeline and recent payments all in one view. The empty state version shows helpful prompts with action buttons for every empty section.<br><br>
+                3. <strong>Subscription:</strong> Shows current cloud hosting and maintenance plans, a visual expiry timeline, billing summary and full payment history. From here clients can renew by selecting a duration with live pricing, manage their current plan with real resource usage data, and browse available plans with a side-by-side comparison table.<br><br>
+                4. <strong>SMS Service:</strong> Shows current balance, quick stats, a 7-day usage bar chart and recent usage history. Clients can top up by choosing a preset package or entering a custom amount, view the full usage history with date and status filters, and view analytics including daily trend charts, key metrics and delivery performance.<br><br>
+                5. <strong>Notifications:</strong> Surfaces alerts for expiring services, successful payments, failed payments and low balances. Notifications can be filtered by category and marked as read individually or all at once.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="design-system">
+    <div class="design-container">
+        <h2 class="section-title">Design System</h2>
+        <p class="section-subtitle">A consistent visual language that makes a data-heavy dashboard feel clean and easy to read at any screen size.</p>
+        <div class="colors-section fade-in">
+            <h3>Colors</h3>
+            <p>Green is the brand color and signals active, healthy and positive states throughout the app. Red is used specifically for alerts, warnings, failures and anything that needs urgent attention.</p>
+            <div class="colors-grid">
+                <div class="color-card"><div class="color-preview" style="background:#3C764C;">#3C764C</div><div class="color-info"><div class="color-name">Primary Green</div><div class="color-usage">Brand, Buttons, Active States</div></div></div>
+                <div class="color-card"><div class="color-preview" style="background:#28A532;">#28A532</div><div class="color-info"><div class="color-name">Light Green</div><div class="color-usage">Success, Paid Status, Charts</div></div></div>
+                <div class="color-card"><div class="color-preview" style="background:#E0330C;">#E0330C</div><div class="color-info"><div class="color-name">Alert Red</div><div class="color-usage">Warnings, Failed Payments, Low Balance</div></div></div>
+                <div class="color-card"><div class="color-preview" style="background:#ffffff;color:#1a1a1a;border:1px solid #ddd;">#ffffff</div><div class="color-info"><div class="color-name">White</div><div class="color-usage">Page Background, Card Fills</div></div></div>
+                <div class="color-card"><div class="color-preview" style="background:#282727;">#282727</div><div class="color-info"><div class="color-name">Dark Text</div><div class="color-usage">Body Text, Table Content</div></div></div>
+                <div class="color-card"><div class="color-preview" style="background:#F1F8FF;color:#1a1a1a;border:1px solid #ddd;">#F1F8FF</div><div class="color-info"><div class="color-name">Surface Grey</div><div class="color-usage">Cards, Modals, Content Areas</div></div></div>
+            </div>
+        </div>
+        <div class="typography-section fade-in">
+            <h3>Typography</h3>
+            <p>A clean Martel Sans font that makes tables, numbers and labels easy to read across desktop and smaller screen sizes.</p>
+            <div class="typography-showcase">
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:3rem;align-items:center;">
+                    <div>
+                        <div style="font-size:20px;font-weight:800;margin-bottom:1rem;color:#1a1a1a;">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                        <div style="font-size:20px;font-weight:800;margin-bottom:1rem;color:#1a1a1a;">abcdefghijklmnopqrstuvwxyz</div>
+                        <div style="font-size:20px;font-weight:800;color:#1a1a1a;">0123456789 ₦ % / GB TB</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="margin-bottom:0.8rem;color:#666;font-size:16px;">Regular 400</div>
+                        <div style="margin-bottom:0.8rem;color:#666;font-size:16px;font-weight:600;">Semi-Bold 600</div>
+                        <div style="color:#666;font-size:16px;font-weight:800;">Bold 800</div>
+                    </div>
+                </div>
+                <div style="margin-top:3rem;padding-top:3rem;border-top:2px solid #e9ecef;">
+                    <p style="color:#555;">Large stat numbers like SMS balance and USSD sessions use Bold weight so they read instantly. Table body text uses Regular. Column headers use Semi-Bold. All monetary amounts display with the ₦ Naira symbol.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="key-features">
+    <div class="features-container">
+        <h2 class="section-title">Key Features Designed</h2>
+        <p class="section-subtitle">The main modules of the console and what makes each one useful.</p>
+
+        <div class="feature-item fade-in">
+            <div class="feature-text">
+                <h3>Main Dashboard</h3>
+                <p>The dashboard is designed to give clients a full picture of their services the moment they log in. At the top you see cloud hosting and maintenance subscription cards showing status, expiry date, days remaining and a direct renew button. Below that are stat cards for database size, SMS balance and USSD sessions. The page also has a 6-month SMS usage chart, a USSD activity chart, a full-year subscription timeline showing when services expire and a recent payments table. The empty state version is just as thoughtful with specific prompts and action buttons for every empty section so new clients know exactly what to do to get started.</p>
+            </div>
+            <div><div class="placeholder-feature"><img src="images/feature-dashboard.png" alt="Appsolute Dashboard"></div></div>
+        </div>
+
+        <div class="feature-item fade-in">
+            <div class="feature-text">
+                <h3>Subscription Management</h3>
+                <p>The subscription section covers cloud hosting and maintenance. For each one clients can view their current plan, renew by selecting a duration of 1, 3, 6 or 12 months with live pricing, see a payment summary before confirming and manage their plan to view compute resources, storage and bandwidth usage. The manage cloud hosting screen shows real metrics like how much storage is being used. The manage maintenance screen shows support ticket stats including tickets created, resolved, open and average response time. Clients can also change their plan, browse add-ons, set auto-renewal and cancel. The available plans page shows all tiers side by side with a feature comparison table at the bottom.</p>
+            </div>
+            <div><div class="placeholder-feature"><img src="images/feature-subscription.png" alt="Subscription Management"></div></div>
+        </div>
+
+        <div class="feature-item fade-in">
+            <div class="feature-text">
+                <h3>SMS Service and Top-up</h3>
+                <p>The SMS module starts with an overview showing available SMS units, this month's usage, a 7-day bar chart and a recent usage history table with campaign names, message counts and delivery status. A low balance alert banner appears automatically when units are running low. The top-up flow lets clients pick from preset packages or enter a custom number of SMS units. The payment summary updates live to show the new balance after top-up. The full usage history has date range and status filters and can be exported to CSV. The analytics screen has a daily SMS usage trend chart, key metrics cards and a delivery performance breakdown showing overall success rate with delivered, failed and in-progress counts.</p>
+            </div>
+            <div><div class="placeholder-feature"><img src="images/feature-sms.png" alt="SMS Service"></div></div>
+        </div>
+
+        <div class="feature-item fade-in">
+            <div class="feature-text">
+                <h3>Transactions and Notifications</h3>
+                <p>The transactions section is a full paginated table of every payment made across all services. Each row shows the date, service name, amount, status and a view details link. Clients can download the table as PDF or image, sort by date, amount, status or service and open individual payment details with a full invoice breakdown. They can download a receipt or invoice directly from within the detail view. The notification system surfaces time-sensitive alerts for expiring subscriptions, successful and failed payments and low balances. Notifications can be filtered by category and marked as read individually or all at once.</p>
+            </div>
+            <div><div class="placeholder-feature"><img src="images/feature-payments.png" alt="Transactions and Notifications"></div></div>
+        </div>
+
+        <div class="feature-item fade-in">
+            <div class="feature-text">
+                <h3>Responsive Sidebar Navigation</h3>
+                <p>The sidebar is one of the most important parts of the app because clients spend their whole session navigating through it. I designed two states. Expanded shows the Appsolute logo, client name and email at the top, and full text labels next to each icon for Dashboard, Subscription, SMS Service, Database, USSD, Payments, Documentation, Settings and Support. Collapsed shows just the icons in a narrow bar. Both states work cleanly at desktop, tablet and mobile breakpoints. The logout button sits at the very bottom of the sidebar so it is always accessible but never in the way.</p>
+            </div>
+            <div><div class="placeholder-feature"><img src="images/feature-sidebar.png" alt="Sidebar Navigation"></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="ui-screens">
+    <div class="screens-container">
+        <h2 class="section-title">UI Screens Showcase</h2>
+        <p class="section-subtitle">The same four screens shown across all three responsive breakpoints. This is how the console adapts across every device a client might use.</p>
+
+        <div class="breakpoint-row fade-in">
+            <div class="breakpoint-label">
+                <span class="breakpoint-badge">🖥 Web View</span>
+                <span class="breakpoint-desc">Desktop browser layout with expanded sidebar</span>
+                <span class="breakpoint-line"></span>
+            </div>
+            <div class="screens-row">
+                <div class="screen-card"><div class="frame-web"><img src="images/web-login.png" alt="Login Web"></div><div class="screen-name">Login</div></div>
+                <div class="screen-card"><div class="frame-web"><img src="images/web-dashboard.png" alt="Dashboard Web"></div><div class="screen-name">Dashboard</div></div>
+                <div class="screen-card"><div class="frame-web"><img src="images/web-transactions.png" alt="Transactions Web"></div><div class="screen-name">Transactions</div></div>
+                <div class="screen-card"><div class="frame-web"><img src="images/web-notifications.png" alt="Notifications Web"></div><div class="screen-name">Notifications</div></div>
+            </div>
+        </div>
+
+        <div class="breakpoint-row fade-in">
+            <div class="breakpoint-label">
+                <span class="breakpoint-badge">📱 Tablet View</span>
+                <span class="breakpoint-desc">Adapted layout for tablet screen sizes</span>
+                <span class="breakpoint-line"></span>
+            </div>
+            <div class="screens-row">
+                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-login.png" alt="Login Tablet"></div><div class="screen-name">Login</div></div>
+                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-dashboard.png" alt="Dashboard Tablet"></div><div class="screen-name">Dashboard</div></div>
+                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-transactions.png" alt="Transactions Tablet"></div><div class="screen-name">Transactions</div></div>
+                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-notifications.png" alt="Notifications Tablet"></div><div class="screen-name">Notifications</div></div>
+            </div>
+        </div>
+
+        <div class="breakpoint-row fade-in">
+            <div class="breakpoint-label">
+                <span class="breakpoint-badge">📲 Phone View</span>
+                <span class="breakpoint-desc">Mobile layout with collapsed sidebar</span>
+                <span class="breakpoint-line"></span>
+            </div>
+            <div class="screens-row">
+                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-login.png" alt="Login Phone"></div></div><div class="screen-name">Login</div></div>
+                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-dashboard.png" alt="Dashboard Phone"></div></div><div class="screen-name">Dashboard</div></div>
+                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-transactions.png" alt="Transactions Phone"></div></div><div class="screen-name">Transactions</div></div>
+                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-notifications.png" alt="Notifications Phone"></div></div><div class="screen-name">Notifications</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="outcomes">
+    <div class="outcomes-container">
+        <h2 class="section-title">Project Outcomes</h2>
+        <p class="section-subtitle">What this project delivered.</p>
+        <div class="outcomes-grid">
+            <div class="outcome-stat fade-in"><div class="outcome-number">43</div><div class="outcome-label">Responsive Frames</div></div>
+            <div class="outcome-stat fade-in"><div class="outcome-number">3</div><div class="outcome-label">Screen Breakpoints</div></div>
+            <div class="outcome-stat fade-in"><div class="outcome-number">6</div><div class="outcome-label">Feature Modules</div></div>
+            <div class="outcome-stat fade-in"><div class="outcome-number">100%</div><div class="outcome-label">Empty States Covered</div></div>
+        </div>
+        <div class="reflection fade-in">
+            <h3>What I Learned</h3>
+            <p>
+                Designing this management console was a different kind of challenge from designing mobile apps. With a mobile app you are usually dealing with one task at a time and a focused, simple flow. With a web dashboard you are dealing with a lot of information across multiple sections and the challenge is making all of that data feel organized and not overwhelming.
+                <br><br>
+                The part that took the most thought was the dashboard itself. There is a lot going on, subscription status cards, stat metrics, two usage charts, a timeline and a payments table all on one page. The key was deciding what to show first and making sure the most urgent things like expiring services and low balances were always visible at the top, not buried.
+                <br><br>
+                Designing the empty states was something I put real effort into on this project. It is easy to skip empty states and just show a blank space or a no data label but that does not help anyone. Each empty section has its own message explaining what will appear there and a direct action button so the client knows exactly what to do. A new client who has never subscribed to anything should leave their first session with a clear understanding of what the platform offers.
+                <br><br>
+                Doing 43 frames across three responsive breakpoints also taught me a lot about building a proper component library before starting. Once I had set up the sidebar, cards and table components correctly, adapting them for tablet and mobile was much faster. If I had not done that, resizing everything manually across breakpoints would have taken forever.
+                <br><br>
+                This project also showed me that I enjoy designing web applications. Dashboards, data tables, analytics, management flows. There is something satisfying about organizing complex information into something that feels intuitive and clean.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Want to Work Together?</h2>
+        <p>Whether it is a web app, mobile app or product design, I would love to hear about your project.</p>
+        <div class="cta-buttons">
+            <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+            <a href="work.html" class="btn btn-secondary">More Projects</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section"><h3>Theresa Onochieumeh</h3><p>Product Designer and Developer</p></div>
+        <div class="footer-section">
+            <h3>Links</h3>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="work.html">Work</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-section">
+            <h3>Connect</h3>
+            <a href="mailto:theresaonochieumeh@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/theresa-onochieumeh-a77094230" target="_blank">LinkedIn</a>
+            <a href="https://www.behance.net/theresaonochieumeh" target="_blank">Behance</a>
+        </div>
+    </div>
+    <p style="text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);color:#808080;">&copy; 2026 Theresa Onochieumeh</p>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    });
+</script>
+</body>
+</html>

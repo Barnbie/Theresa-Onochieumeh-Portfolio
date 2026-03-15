@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bare Essence - Case Study</title>
+    <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Martel Sans', 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff1493, #1e3a8a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+        }
+        
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #ff1493;
+        }
+        
+        /* Hero — warm earthy tones for a skincare/beauty brand */
+        .hero {
+            padding: 120px 5% 80px;
+            background: linear-gradient(135deg, #4a4039 0%, #6b5d54 40%, #c9b8a8 70%, #4a4039 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .meta-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .hero-image {
+            margin-top: 4rem;
+            padding: 0 5%;
+        }
+        
+        .placeholder-hero {
+            width: 100%;
+            max-width: 1200px;
+            height: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .placeholder-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        
+        .content-section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #4a4039;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+        
+        .challenge-solution {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 100px 5%;
+        }
+        
+        .challenge-solution-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 4rem;
+        }
+        
+        .challenge-box, .solution-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .challenge-box h2, .solution-box h2 {
+            color: #4a4039;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+        
+        .challenge-box p, .solution-box p {
+            color: #555;
+            line-height: 1.9;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .challenge-box ul, .solution-box ul {
+            margin-top: 1.5rem;
+            list-style: none;
+        }
+        
+        .challenge-box li, .solution-box li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .challenge-box li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .solution-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #027e25;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .design-process {
+            padding: 100px 5%;
+            background: white;
+        }
+        
+        .process-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .process-placeholder {
+            width: 100%;
+            max-width: 1000px;
+            height: 550px;
+            margin: 3rem auto 2rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #aaa;
+        }
+        
+        .process-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        
+        .process-description {
+            max-width: 800px;
+            margin: 2rem auto;
+            color: #555;
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+        
+        .process-description p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-stack-section {
+            padding: 100px 5%;
+            background: #f8f9fa;
+        }
+        
+        .tech-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .tech-tag {
+            padding: 0.8rem 1.5rem;
+            background: #4a4039;
+            color: white;
+            border-radius: 50px;
+            font-size: 0.95rem;
+        }
+        
+        .key-features {
+            padding: 100px 5%;
+            background: white;
+        }
+        
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 2.5rem;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(30, 64, 175, 0.15);
+        }
+        
+        .feature-card h4 {
+            color: #4a4039;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .feature-card p {
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .outcomes {
+            padding: 100px 5%;
+            background: #f8f9fa;
+        }
+        
+        .outcomes-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .reflection {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 4rem;
+            border-left: 4px solid #4a4039;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .reflection h3 {
+            color: #4a4039;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .reflection p {
+            color: #555;
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+        
+        .cta-section {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, #4a4039 0%, #6b5d54 40%, #c9b8a8 70%, #4a4039 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #3d1a00;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #3d1a00;
+        }
+        
+        footer {
+            padding: 3rem 5%;
+            background: #111111;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-section h3 {
+            color: #ff1493;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #808080;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #ff1493;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .challenge-solution-content {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Theresa .O. Onochieumeh</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="work.html">Work</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bare Essence</h1>
+            <p>A full e-commerce experience for a natural skincare brand, built entirely from scratch with HTML, CSS & JavaScript</p>
+            
+            <div class="project-meta">
+                <div class="meta-item">
+                    <div class="meta-label">Role</div>
+                    <div class="meta-value">Web Developer & Designer</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Type</div>
+                    <div class="meta-value">Personal / Portfolio Project</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Platform</div>
+                    <div class="meta-value">Static Web (Netlify)</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Tools</div>
+                    <div class="meta-value">HTML, CSS, JavaScript, Paystack</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <div class="placeholder-hero">
+                <img src="images/bareessence-hero.png" alt="Bare Essence Website">
+            </div>
+        </div>
+    </section>
+    
+    <section class="content-section">
+        <h2 class="section-title">Project Overview</h2>
+        <p class="section-subtitle">Bare Essence is a demo e-commerce website for a natural skincare brand, created entirely from scratch using pure HTML, CSS, and JavaScript, no page builders, no frameworks, no templates. The project was built to demonstrate full end-to-end web development skills: from visual design and UI layout to functional shopping cart logic and a complete payment flow powered by Paystack. It is hosted on Netlify as a live portfolio showcase.</p>
+    </section>
+    
+    <section class="challenge-solution">
+        <div class="challenge-solution-content">
+            <div class="challenge-box">
+                <h2>The Challenge</h2>
+                <p>Building a believable, production-quality e-commerce experience with zero page builders or frameworks meant solving several problems from scratch:</p>
+                <ul>
+                    <li>Design a premium brand identity that feels real and market-ready</li>
+                    <li>Build a fully interactive product catalog with carousel functionality</li>
+                    <li>Implement a working cart system that persists across user actions</li>
+                    <li>Create a multi-step checkout flow with form validation</li>
+                    <li>Integrate Paystack payment gateway using only vanilla JavaScript</li>
+                    <li>Ensure a seamless, responsive experience across all devices</li>
+                </ul>
+            </div>
+            
+            <div class="solution-box">
+                <h2>The Solution</h2>
+                <p>I designed and built the entire website from the ground up, both visually and functionally:</p>
+                <ul>
+                    <li>Crafted a warm, earthy brand aesthetic with natural tones and clean typography</li>
+                    <li>Built carousel components for Featured Products and Bestsellers using vanilla JS</li>
+                    <li>Developed a cart drawer with real-time item count, quantity controls, and subtotal</li>
+                    <li>Created a product detail modal with image gallery, size selector, and quantity picker</li>
+                    <li>Designed a checkout form with order summary preview and Paystack payment integration</li>
+                    <li>Hosted on Netlify with a clean subdomain for live demonstration</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <section class="design-process">
+        <div class="process-container">
+            <h2 class="section-title">Design & Build Process</h2>
+            <p class="section-subtitle">From brand concept to a fully functional storefront</p>
+            
+            <div class="process-placeholder">
+                <img src="images/design-process-bareessence.png" alt="Design process screenshots">
+            </div>
+            
+            <div class="process-description">
+                <p><strong>1. Brand Identity & Visual Direction:</strong> Designed a warm, natural aesthetic, earthy creams, terracottas, and soft greens to reflect the brand's philosophy of clean, plant-based skincare. Typography was chosen to feel premium yet approachable.</p>
+                
+                <p><strong>2. Page Structure & Layout:</strong> Planned the full homepage layout: hero, feature highlights, featured products carousel, shop by category, bestsellers carousel, brand philosophy section, newsletter CTA, and footer. Each section was designed to guide the visitor naturally toward a product purchase.</p>
+                
+                <p><strong>3. Interactive Components:</strong> Built product carousels with left/right navigation, a slide-in cart drawer with live item count, and a product detail modal with an image gallery, size selector, and quantity controls all in vanilla JavaScript.</p>
+                
+                <p><strong>4. Checkout Flow:</strong> Designed a multi-step checkout experience: cart review → contact information → shipping address → order summary → payment. The Paystack modal was integrated to simulate a real payment experience, complete with a success confirmation screen.</p>
+                
+                <p><strong>5. Deployment:</strong> Connected the project to Netlify via drag-and-drop deployment. The live site is accessible at <strong>bareessence.netlify.app</strong> and serves as a live, interactive portfolio piece demonstrating full-stack front-end capability.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="tech-stack-section">
+        <div class="tech-container">
+            <h2 class="section-title">Tech Stack & Tools</h2>
+            <div class="tech-stack">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Paystack Payment API</span>
+                <span class="tech-tag">Netlify (Hosting)</span>
+                <span class="tech-tag">Figma (Design Assets)</span>
+                <span class="tech-tag">Google Fonts</span>
+            </div>
+        </div>
+    </section>
+    
+    <section class="key-features">
+        <div class="features-container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>🛍️ Product Carousels</h4>
+                    <p>Featured Products and Bestsellers sections both use custom-built carousel components with navigation buttons, no third-party libraries required.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🛒 Live Cart Drawer</h4>
+                    <p>A slide-in cart drawer dynamically updates item count and subtotal as products are added. Users can adjust quantities or remove items in real time.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📦 Product Detail Modal</h4>
+                    <p>Clicking any product opens a modal with an image gallery, detailed description, size selector, and quantity picker before adding to cart.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>💳 Paystack Integration</h4>
+                    <p>Full checkout flow ends with a real Paystack payment modal, simulating a complete purchase experience from product selection to payment confirmation.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>🎨 Premium Brand Design</h4>
+                    <p>Warm earthy tones, clean whitespace, and a curated product grid communicate a high-quality, trustworthy skincare brand from the first scroll.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h4>📱 Fully Responsive</h4>
+                    <p>The layout adapts seamlessly across desktop, tablet, and mobile devices, built with a mobile-first CSS approach and fluid grid structures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="outcomes">
+        <div class="outcomes-container">
+            <h2 class="section-title">Results & Reflection</h2>
+            
+            <div class="reflection">
+                <h3>Key Outcomes</h3>
+                <p>Bare Essence demonstrates that a polished, fully functional e-commerce experience can be built without WordPress, Shopify, or any framework, just clean, well-structured code. The project proves capability across the entire front-end spectrum: branding, visual design, UI engineering, and payment integration.</p>
+                <p style="margin-top: 1.5rem;">The live Paystack integration is a standout feature, it allows clients and recruiters to interact with a real checkout flow, experiencing exactly what their customers would. This makes it a highly effective portfolio piece for pitching web development services to e-commerce businesses.</p>
+                <p style="margin-top: 1.5rem;">Building everything from scratch also sharpened core JavaScript skills, particularly around DOM manipulation, event-driven state management for the cart, and asynchronous payment handling. These are skills that transfer directly to React, Vue, or any modern framework.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Visit Live Website</h2>
+            <p>Experience the full shopping flow, from product discovery to Paystack checkout</p>
+            <div class="cta-buttons">
+                <a href="https://bareessence.netlify.app/" target="_blank" class="btn btn-primary">View Live Site</a>
+                <a href="work.html" class="btn btn-secondary">More Projects</a>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Theresa Onochieumeh</h3>
+                <p>Web Developer & Product Designer</p>
+            </div>
+            <div class="footer-section">
+                <h3>Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="work.html">Work</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <a href="mailto:theresaonochieumeh@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/theresa-onochieumeh-a77094230" target="_blank">LinkedIn</a>
+                <a href="https://www.behance.net/theresaonochieumeh" target="_blank">Behance</a>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #808080;">&copy; 2026 Theresa Onochieumeh</p>
+    </footer>
+</body>
+</html>
