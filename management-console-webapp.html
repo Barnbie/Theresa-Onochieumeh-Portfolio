@@ -5,202 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Appsolute Management Console - Product Design Case Study | Theresa Onochieumeh</title>
     <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Martel Sans', 'Segoe UI', sans-serif; background: #ffffff; color: #1a1a1a; line-height: 1.6; overflow-x: hidden; }
-
-        nav { position: fixed; top: 0; width: 100%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); padding: 1.5rem 5%; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.5rem; font-weight: bold; background: linear-gradient(135deg, #ff1493, #1e3a8a); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
-        nav ul { list-style: none; display: flex; gap: 3rem; }
-        nav a { color: #fff; text-decoration: none; transition: color 0.3s; font-weight: 500; }
-        nav a:hover, nav a.active { color: #ff1493; }
-
-        .hero { padding: 120px 5% 80px; background: linear-gradient(135deg, #0a1a0a 0%, #0d2e0d 30%, #1a5c1a 55%, #0d2e0d 80%, #0a1a0a 100%); color: white; text-align: center; position: relative; overflow: hidden; }
-        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 40%, rgba(34,197,94,0.25) 0%, transparent 50%), radial-gradient(circle at 80% 60%, rgba(22,163,74,0.2) 0%, transparent 50%), radial-gradient(circle at 50% 10%, rgba(74,222,128,0.15) 0%, transparent 40%); }
-        .hero-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
-        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; font-weight: 800; letter-spacing: -2px; }
-        .hero p { font-size: 1.4rem; margin-bottom: 3rem; opacity: 0.95; max-width: 800px; margin-left: auto; margin-right: auto; }
-        .project-meta { display: flex; justify-content: center; gap: 4rem; margin-top: 3rem; flex-wrap: wrap; }
-        .meta-item { text-align: center; }
-        .meta-label { font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
-        .meta-value { font-size: 1.1rem; font-weight: 600; }
-        .hero-image { margin-top: 4rem; padding: 0 5%; }
-        .placeholder-hero { width: 100%; max-width: 1200px; height: 600px; margin: 0 auto; background: rgba(255,255,255,0.08); border-radius: 20px; display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(255,255,255,0.2); backdrop-filter: blur(10px); overflow: hidden; }
-        .placeholder-hero img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
-
-        .section-title { font-size: 2.5rem; margin-bottom: 1rem; color: #16a34a; font-weight: 700; letter-spacing: -1px; }
-        .section-subtitle { font-size: 1.2rem; color: #666; margin-bottom: 3rem; max-width: 800px; line-height: 1.8; }
-
-        .content-section { padding: 100px 5%; max-width: 1400px; margin: 0 auto; }
-        .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; margin-top: 3rem; }
-        .overview-card { background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); padding: 2.5rem; border-radius: 20px; border-left: 4px solid #16a34a; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s; }
-        .overview-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(22,163,74,0.12); }
-        .overview-card h3 { color: #16a34a; margin-bottom: 1rem; font-size: 1.5rem; }
-        .overview-card p { color: #555; line-height: 1.8; }
-
-        .design-goals { padding: 100px 5%; background: #f8f9fa; }
-        .goals-container { max-width: 1400px; margin: 0 auto; }
-        .goals-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; margin-top: 3rem; }
-        .goal-card { background: white; padding: 2.5rem; border-radius: 20px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; }
-        .goal-card:hover { border-color: #16a34a; transform: translateY(-10px); box-shadow: 0 15px 40px rgba(22,163,74,0.15); }
-        .goal-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; }
-        .goal-card h3 { color: #16a34a; margin-bottom: 1rem; font-size: 1.4rem; font-weight: 700; }
-        .goal-card p { color: #555; line-height: 1.8; }
-
-        .design-process { padding: 100px 5%; background: white; }
-        .process-container { max-width: 1400px; margin: 0 auto; }
-        .process-placeholder { width: 100%; max-width: 1000px; height: 550px; margin: 3rem auto; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        .process-placeholder img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
-
-        .challenge-solution { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 100px 5%; }
-        .challenge-solution-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 4rem; }
-        .challenge-box, .solution-box { background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .challenge-box h2, .solution-box h2 { color: #16a34a; margin-bottom: 1.5rem; font-size: 2.5rem; }
-        .challenge-box p, .solution-box p { color: #555; line-height: 1.9; font-size: 1.1rem; margin-bottom: 1.5rem; }
-        .challenge-box ul, .solution-box ul { margin-top: 1.5rem; list-style: none; }
-        .challenge-box li, .solution-box li { padding: 0.8rem 0; padding-left: 2rem; position: relative; color: #555; line-height: 1.7; }
-        .challenge-box li::before { content: '✗'; position: absolute; left: 0; color: #ff4757; font-weight: bold; font-size: 1.2rem; }
-        .solution-box li::before { content: '✓'; position: absolute; left: 0; color: #16a34a; font-weight: bold; font-size: 1.2rem; }
-
-        .user-personas { padding: 100px 5%; background: white; }
-        .personas-container { max-width: 1400px; margin: 0 auto; }
-        .personas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 3rem; margin-top: 3rem; }
-        .persona-card { background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 20px; padding: 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 1px solid #e9ecef; }
-        .persona-header { display: flex; gap: 2rem; margin-bottom: 2rem; align-items: center; }
-        .persona-image { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); display: flex; align-items: center; justify-content: center; font-size: 3rem; flex-shrink: 0; }
-        .persona-info h3 { color: #16a34a; font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 700; }
-        .persona-info .persona-role { color: #666; font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 600; }
-        .persona-info .persona-meta { color: #999; font-size: 0.95rem; }
-        .persona-section { margin-top: 2rem; }
-        .persona-section h4 { color: #0d2e0d; margin-bottom: 1rem; font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
-        .persona-section h4::before { content: ''; width: 4px; height: 20px; background: #16a34a; border-radius: 2px; }
-        .persona-section ul { list-style: none; padding: 0; }
-        .persona-section li { padding: 0.6rem 0; padding-left: 1.5rem; position: relative; color: #555; line-height: 1.7; }
-        .persona-section li::before { content: '•'; position: absolute; left: 0; color: #16a34a; font-weight: bold; font-size: 1.5rem; }
-        .persona-quote { background: white; padding: 1.5rem; border-radius: 10px; margin-top: 1.5rem; border-left: 4px solid #16a34a; font-style: italic; color: #666; line-height: 1.8; }
-
-        .empathy-mapping { padding: 100px 5%; background: #f8f9fa; }
-        .empathy-container { max-width: 1200px; margin: 0 auto; }
-        .empathy-map { background: white; border-radius: 20px; padding: 3rem; margin-top: 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
-        .empathy-header { text-align: center; margin-bottom: 3rem; }
-        .empathy-header h3 { color: #16a34a; font-size: 2rem; margin-bottom: 0.5rem; font-weight: 700; }
-        .empathy-header p { color: #666; }
-        .empathy-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2rem; position: relative; min-height: 600px; }
-        .empathy-center-image { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); display: flex; align-items: center; justify-content: center; font-size: 5rem; box-shadow: 0 10px 40px rgba(22,163,74,0.3); border: 8px solid white; z-index: 10; }
-        .empathy-quadrant { background: #f8f9fa; padding: 2rem; border-radius: 15px; border: 2px solid #e9ecef; display: flex; flex-direction: column; }
-        .empathy-quadrant.says { grid-column: 1; grid-row: 1; }
-        .empathy-quadrant.thinks { grid-column: 2; grid-row: 1; }
-        .empathy-quadrant.does { grid-column: 1; grid-row: 2; }
-        .empathy-quadrant.feels { grid-column: 2; grid-row: 2; }
-        .empathy-quadrant h4 { margin-bottom: 1.5rem; font-size: 1.3rem; font-weight: 700; }
-        .empathy-quadrant.says h4 { color: #16a34a; }
-        .empathy-quadrant.thinks h4 { color: #0d2e0d; }
-        .empathy-quadrant.does h4 { color: #dc2626; }
-        .empathy-quadrant.feels h4 { color: #d97706; }
-        .empathy-quadrant ul { list-style: none; padding: 0; }
-        .empathy-quadrant li { padding: 0.6rem 0; color: #555; line-height: 1.6; padding-left: 1.5rem; position: relative; font-size: 0.95rem; }
-        .empathy-quadrant li::before { content: '→'; position: absolute; left: 0; color: #999; }
-
-        .user-flow { padding: 100px 5%; background: white; }
-        .flow-container { max-width: 800px; margin: 0 auto; }
-        .placeholder-flow { width: 100%; height: 550px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 25px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        .placeholder-flow img { width: 100%; height: 100%; object-fit: cover; border-radius: 25px; }
-        .flow-description { max-width: 800px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .flow-description h3 { color: #16a34a; margin-bottom: 1rem; font-weight: 700; }
-        .flow-description p { color: #555; line-height: 1.8; }
-
-        .design-system { padding: 100px 5%; background: #f8f9fa; }
-        .design-container { max-width: 1400px; margin: 0 auto; }
-        .colors-section, .typography-section { margin: 4rem 0; }
-        .colors-section h3, .typography-section h3 { font-size: 2.5rem; margin-bottom: 1rem; color: #1a1a1a; position: relative; padding-bottom: 1rem; font-weight: 700; }
-        .colors-section h3::after, .typography-section h3::after { content: ''; position: absolute; bottom: 0; left: 0; width: 80px; height: 4px; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); border-radius: 2px; }
-        .colors-section > p, .typography-section > p { color: #666; margin-bottom: 2rem; font-size: 1.1rem; }
-        .colors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem; }
-        .color-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
-        .color-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
-        .color-preview { height: 150px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem; }
-        .color-info { padding: 1.5rem; text-align: center; }
-        .color-name { font-weight: 700; margin-bottom: 0.5rem; color: #1a1a1a; font-size: 1.1rem; }
-        .color-usage { color: #666; font-size: 0.85rem; margin-top: 0.5rem; }
-        .typography-showcase { background: white; padding: 3rem; border-radius: 15px; margin-top: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-
-        .key-features { padding: 100px 5%; background: white; }
-        .features-container { max-width: 1400px; margin: 0 auto; }
-        .feature-item { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-bottom: 6rem; align-items: center; }
-        .feature-item:nth-child(even) { direction: rtl; }
-        .feature-item:nth-child(even) > * { direction: ltr; }
-        .feature-text h3 { font-size: 2rem; color: #16a34a; margin-bottom: 1rem; font-weight: 700; }
-        .feature-text p { color: #555; line-height: 1.8; font-size: 1.1rem; }
-        .placeholder-feature { width: 100%; height: 900px; border-radius: 15px; overflow: hidden; background: linear-gradient(135deg, #f0fdf4, #dcfce7); display: flex; align-items: center; justify-content: center; }
-        .placeholder-feature img { width: 100%; height: 100%; padding: 6rem; object-fit: cover; border-radius: 15px; }
-
-        /* UI SCREENS */
-        .ui-screens { padding: 100px 5%; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); }
-        .screens-container { max-width: 1400px; margin: 0 auto; }
-        .breakpoint-row { margin-bottom: 5rem; }
-        .breakpoint-label { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2rem; }
-        .breakpoint-badge { background: #16a34a; color: white; font-size: 0.85rem; font-weight: 700; padding: 0.45rem 1.2rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; }
-        .breakpoint-desc { color: #888; font-size: 0.95rem; }
-        .breakpoint-line { flex: 1; height: 1px; background: #ddd; }
-        .screens-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-        .screen-card { background: F1F8FF; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; }
-        .screen-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(22,163,74,0.15); }
-        .frame-web { width: 100%; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-radius: 8px; border: 1.5px solid #d1fae5; overflow: hidden; margin-bottom: 0.8rem; }
-        .frame-tablet { width: 100%; aspect-ratio: 4 / 5.5; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-radius: 8px; border: 1.5px solid #d1fae5; overflow: hidden; margin-bottom: 0.8rem; }
-        .frame-phone-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 0.8rem; }
-        .frame-phone { width: 55%; aspect-ratio: 9 / 22; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-radius: 14px; border: 1.5px solid #d1fae5; overflow: hidden; }
-        .frame-web img, .frame-tablet img, .frame-phone img { width: 100%; height: 100%; object-fit: cover; }
-        .screen-name { text-align: center; font-weight: 600; color: #555; font-size: 0.9rem; }
-
-        .outcomes { padding: 100px 5%; background: white; }
-        .outcomes-container { max-width: 1000px; margin: 0 auto; text-align: center; }
-        .outcomes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 3rem; margin: 4rem 0; }
-        .outcome-stat { padding: 2rem; }
-        .outcome-number { font-size: 4rem; font-weight: 800; background: linear-gradient(135deg, #0a1a0a 0%, #1a5c1a 50%, #22c55e 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem; }
-        .outcome-label { color: #555; font-size: 1.1rem; }
-        .reflection { background: #f8f9fa; padding: 3rem; border-radius: 20px; margin-top: 4rem; border-left: 4px solid #16a34a; text-align: left; }
-        .reflection h3 { color: #16a34a; margin-bottom: 1.5rem; font-size: 2rem; font-weight: 700; }
-        .reflection p { color: #555; line-height: 1.9; font-size: 1.1rem; }
-
-        .cta-section { padding: 80px 5%; background: linear-gradient(135deg, #0a1a0a 0%, #0d2e0d 30%, #1a5c1a 55%, #0d2e0d 80%, #0a1a0a 100%); color: white; text-align: center; }
-        .cta-content { max-width: 800px; margin: 0 auto; }
-        .cta-section h2 { font-size: 3rem; margin-bottom: 1rem; font-weight: 700; }
-        .cta-section p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95; }
-        .cta-buttons { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
-        .btn { padding: 1.2rem 3rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: all 0.3s; display: inline-block; }
-        .btn-primary { background: white; color: #16a34a; }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
-        .btn-secondary { background: transparent; color: white; border: 2px solid white; }
-        .btn-secondary:hover { background: white; color: #16a34a; }
-
-        footer { padding: 3rem 5%; background: #111111; border-top: 1px solid rgba(255,255,255,0.1); }
-        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; }
-        .footer-section h3 { color: #ff1493; margin-bottom: 1rem; }
-        .footer-section p { color: #808080; }
-        .footer-section a { color: #808080; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: color 0.3s; }
-        .footer-section a:hover { color: #ff1493; }
-
-        @media (max-width: 900px) {
-            .screens-row { grid-template-columns: repeat(2, 1fr); }
-            .personas-grid { grid-template-columns: 1fr; }
-            .challenge-solution-content { grid-template-columns: 1fr; }
-            .feature-item { grid-template-columns: 1fr; gap: 2rem; }
-            .feature-item:nth-child(even) { direction: ltr; }
-            .empathy-grid { grid-template-columns: 1fr; grid-template-rows: auto; min-height: auto; }
-            .empathy-center-image { position: relative; top: auto; left: auto; transform: none; margin: 2rem auto; }
-            .empathy-quadrant.says, .empathy-quadrant.thinks, .empathy-quadrant.does, .empathy-quadrant.feels { grid-column: 1; grid-row: auto; }
-        }
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 2.2rem; }
-            .section-title { font-size: 2rem; }
-            nav ul { gap: 1.5rem; }
-        }
-
-        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-    </style>
-</head>
+    <link rel="stylesheet" href="css/management-console-webapp.css">
+<script>if(location.search.indexOf('embed=1')>-1){var st=document.createElement('style');st.textContent='nav,footer,header.site,.mobile-menu{display:none!important}body{padding-top:0!important;margin-top:0!important}';document.head.appendChild(st);document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){if(/^(index|work|about|contact)\.html/.test(a.getAttribute('href')))a.style.display='none'})})}</script><style>.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;display:inline-block}</style></head></head>
 <body>
 
 <nav>
@@ -228,7 +34,7 @@
         </div>
     </div>
     <div class="hero-image">
-        <div class="placeholder-hero"><img src="images/appsolute-hero.png" alt="Appsolute Management Console Dashboard"></div>
+        <div class="placeholder-hero"><img src="images/appsolute-hero.webp" alt="Appsolute Management Console Dashboard"></div>
     </div>
 </section>
 
@@ -257,32 +63,32 @@
         <p class="section-subtitle">What I was trying to achieve with every design decision in this project.</p>
         <div class="goals-grid">
             <div class="goal-card fade-in">
-                <div class="goal-icon">📊</div>
+                <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
                 <h3>Everything at a Glance</h3>
                 <p>The dashboard needed to tell the client the most important things the moment they logged in. What is expiring, what is low, what needs attention. No digging around required.</p>
             </div>
             <div class="goal-card fade-in">
-                <div class="goal-icon">🔄</div>
+                <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg></div>
                 <h3>Self-Service Without Support</h3>
                 <p>Clients should be able to renew a subscription, top up SMS units or change their plan entirely without having to contact the Appsolute team. Everything should be doable from within the portal.</p>
             </div>
             <div class="goal-card fade-in">
-                <div class="goal-icon">📱</div>
+                <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
                 <h3>Fully Responsive</h3>
                 <p>This is a web app for business use but clients still need to check on things from their phone or tablet. Every single screen was designed for desktop, tablet and mobile.</p>
             </div>
             <div class="goal-card fade-in">
-                <div class="goal-icon">🧭</div>
+                <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg></div>
                 <h3>Easy Navigation</h3>
                 <p>The sidebar needed to be clear and organized. It can expand to show full labels or collapse to just icons. Getting to any section should never take more than one click from anywhere in the app.</p>
             </div>
             <div class="goal-card fade-in">
-                <div class="goal-icon">⚠️</div>
+                <div class="goal-icon"></div>
                 <h3>Proactive Alerts</h3>
                 <p>The system should warn clients before things go wrong. Low SMS balance, subscription expiring soon, payment failed. All of these should surface as clear, visible alerts that are hard to miss.</p>
             </div>
             <div class="goal-card fade-in">
-                <div class="goal-icon">📋</div>
+                <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></div>
                 <h3>Clear Empty States</h3>
                 <p>A new client who has not subscribed to anything yet should still have a good experience. Every empty state was designed with a clear message and a direct call to action to get started.</p>
             </div>
@@ -294,7 +100,7 @@
     <div class="process-container">
         <h2 class="section-title">Design Process</h2>
         <p class="section-subtitle">I followed a structured process from understanding how Appsolute's services work to delivering a fully responsive design across all modules.</p>
-        <div class="process-placeholder"><img src="images/design-process-appsolute.png" alt="Design Process"></div>
+        <div class="process-placeholder"><img src="images/design-process-appsolute.webp" alt="Design Process"></div>
     </div>
 </section>
 
@@ -334,7 +140,7 @@
         <div class="personas-grid">
             <div class="persona-card fade-in">
                 <div class="persona-header">
-                    <div class="persona-image">👩‍💼</div>
+                    <div class="persona-image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>‍<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
                     <div class="persona-info">
                         <h3>Chioma Okonkwo</h3>
                         <div class="persona-role">Operations Manager at a Microfinance Bank</div>
@@ -373,7 +179,7 @@
 
             <div class="persona-card fade-in">
                 <div class="persona-header">
-                    <div class="persona-image">👨‍💻</div>
+                    <div class="persona-image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>‍<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
                     <div class="persona-info">
                         <h3>Biodun Adeyemi</h3>
                         <div class="persona-role">IT Manager at a Fintech Company</div>
@@ -423,9 +229,9 @@
                 <p>Understanding what she is dealing with when managing external services for her organization</p>
             </div>
             <div class="empathy-grid">
-                <div class="empathy-center-image">👩‍💼</div>
+                <div class="empathy-center-image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>‍<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
                 <div class="empathy-quadrant says">
-                    <h4>💬 Says</h4>
+                    <h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Says</h4>
                     <ul>
                         <li>"When does our cloud hosting expire again?"</li>
                         <li>"Who do I contact to top up our SMS?"</li>
@@ -435,7 +241,7 @@
                     </ul>
                 </div>
                 <div class="empathy-quadrant thinks">
-                    <h4>💭 Thinks</h4>
+                    <h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg> Thinks</h4>
                     <ul>
                         <li>I should not have to chase anyone to renew a subscription</li>
                         <li>If only I could see all of this in one place</li>
@@ -445,7 +251,7 @@
                     </ul>
                 </div>
                 <div class="empathy-quadrant does">
-                    <h4>🏃 Does</h4>
+                    <h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Does</h4>
                     <ul>
                         <li>Sets calendar reminders for subscription renewal dates</li>
                         <li>Emails the vendor team to request invoices and receipts</li>
@@ -455,7 +261,7 @@
                     </ul>
                 </div>
                 <div class="empathy-quadrant feels">
-                    <h4>❤️ Feels</h4>
+                    <h4> Feels</h4>
                     <ul>
                         <li>Relieved when she can see everything is green and active</li>
                         <li>Stressed when a service is close to expiry with no clear renewal path</li>
@@ -473,7 +279,7 @@
     <div class="flow-container">
         <h2 class="section-title">User Flow</h2>
         <p class="section-subtitle">How a client moves through the console from logging in to completing any task.</p>
-        <div class="placeholder-flow"><img src="images/userflow-appsolute.png" alt="User Flow Appsolute Management Console"></div>
+        <div class="placeholder-flow"><img src="images/userflow-appsolute.webp" alt="User Flow Appsolute Management Console"></div>
         <div class="flow-description">
             <h3>How the Console Works:</h3>
             <p>
@@ -537,7 +343,7 @@
                 <h3>Main Dashboard</h3>
                 <p>The dashboard is designed to give clients a full picture of their services the moment they log in. At the top you see cloud hosting and maintenance subscription cards showing status, expiry date, days remaining and a direct renew button. Below that are stat cards for database size, SMS balance and USSD sessions. The page also has a 6-month SMS usage chart, a USSD activity chart, a full-year subscription timeline showing when services expire and a recent payments table. The empty state version is just as thoughtful with specific prompts and action buttons for every empty section so new clients know exactly what to do to get started.</p>
             </div>
-            <div><div class="placeholder-feature"><img src="images/feature-dashboard.png" alt="Appsolute Dashboard"></div></div>
+            <div><div class="placeholder-feature"><img src="images/feature-dashboard.webp" alt="Appsolute Dashboard"></div></div>
         </div>
 
         <div class="feature-item fade-in">
@@ -545,7 +351,7 @@
                 <h3>Subscription Management</h3>
                 <p>The subscription section covers cloud hosting and maintenance. For each one clients can view their current plan, renew by selecting a duration of 1, 3, 6 or 12 months with live pricing, see a payment summary before confirming and manage their plan to view compute resources, storage and bandwidth usage. The manage cloud hosting screen shows real metrics like how much storage is being used. The manage maintenance screen shows support ticket stats including tickets created, resolved, open and average response time. Clients can also change their plan, browse add-ons, set auto-renewal and cancel. The available plans page shows all tiers side by side with a feature comparison table at the bottom.</p>
             </div>
-            <div><div class="placeholder-feature"><img src="images/feature-subscription.png" alt="Subscription Management"></div></div>
+            <div><div class="placeholder-feature"><img src="images/feature-subscription.webp" alt="Subscription Management"></div></div>
         </div>
 
         <div class="feature-item fade-in">
@@ -553,7 +359,7 @@
                 <h3>SMS Service and Top-up</h3>
                 <p>The SMS module starts with an overview showing available SMS units, this month's usage, a 7-day bar chart and a recent usage history table with campaign names, message counts and delivery status. A low balance alert banner appears automatically when units are running low. The top-up flow lets clients pick from preset packages or enter a custom number of SMS units. The payment summary updates live to show the new balance after top-up. The full usage history has date range and status filters and can be exported to CSV. The analytics screen has a daily SMS usage trend chart, key metrics cards and a delivery performance breakdown showing overall success rate with delivered, failed and in-progress counts.</p>
             </div>
-            <div><div class="placeholder-feature"><img src="images/feature-sms.png" alt="SMS Service"></div></div>
+            <div><div class="placeholder-feature"><img src="images/feature-sms.webp" alt="SMS Service"></div></div>
         </div>
 
         <div class="feature-item fade-in">
@@ -561,7 +367,7 @@
                 <h3>Transactions and Notifications</h3>
                 <p>The transactions section is a full paginated table of every payment made across all services. Each row shows the date, service name, amount, status and a view details link. Clients can download the table as PDF or image, sort by date, amount, status or service and open individual payment details with a full invoice breakdown. They can download a receipt or invoice directly from within the detail view. The notification system surfaces time-sensitive alerts for expiring subscriptions, successful and failed payments and low balances. Notifications can be filtered by category and marked as read individually or all at once.</p>
             </div>
-            <div><div class="placeholder-feature"><img src="images/feature-payments.png" alt="Transactions and Notifications"></div></div>
+            <div><div class="placeholder-feature"><img src="images/feature-payments.webp" alt="Transactions and Notifications"></div></div>
         </div>
 
         <div class="feature-item fade-in">
@@ -569,7 +375,7 @@
                 <h3>Responsive Sidebar Navigation</h3>
                 <p>The sidebar is one of the most important parts of the app because clients spend their whole session navigating through it. I designed two states. Expanded shows the Appsolute logo, client name and email at the top, and full text labels next to each icon for Dashboard, Subscription, SMS Service, Database, USSD, Payments, Documentation, Settings and Support. Collapsed shows just the icons in a narrow bar. Both states work cleanly at desktop, tablet and mobile breakpoints. The logout button sits at the very bottom of the sidebar so it is always accessible but never in the way.</p>
             </div>
-            <div><div class="placeholder-feature"><img src="images/feature-sidebar.png" alt="Sidebar Navigation"></div></div>
+            <div><div class="placeholder-feature"><img src="images/feature-sidebar.webp" alt="Sidebar Navigation"></div></div>
         </div>
     </div>
 </section>
@@ -581,43 +387,43 @@
 
         <div class="breakpoint-row fade-in">
             <div class="breakpoint-label">
-                <span class="breakpoint-badge">🖥 Web View</span>
+                <span class="breakpoint-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Web View</span>
                 <span class="breakpoint-desc">Desktop browser layout with expanded sidebar</span>
                 <span class="breakpoint-line"></span>
             </div>
             <div class="screens-row">
-                <div class="screen-card"><div class="frame-web"><img src="images/web-login.png" alt="Login Web"></div><div class="screen-name">Login</div></div>
-                <div class="screen-card"><div class="frame-web"><img src="images/web-dashboard.png" alt="Dashboard Web"></div><div class="screen-name">Dashboard</div></div>
-                <div class="screen-card"><div class="frame-web"><img src="images/web-transactions.png" alt="Transactions Web"></div><div class="screen-name">Transactions</div></div>
-                <div class="screen-card"><div class="frame-web"><img src="images/web-notifications.png" alt="Notifications Web"></div><div class="screen-name">Notifications</div></div>
+                <div class="screen-card"><div class="frame-web"><img src="images/web-login.webp" alt="Login Web"></div><div class="screen-name">Login</div></div>
+                <div class="screen-card"><div class="frame-web"><img src="images/web-dashboard.webp" alt="Dashboard Web"></div><div class="screen-name">Dashboard</div></div>
+                <div class="screen-card"><div class="frame-web"><img src="images/web-transactions.webp" alt="Transactions Web"></div><div class="screen-name">Transactions</div></div>
+                <div class="screen-card"><div class="frame-web"><img src="images/web-notifications.webp" alt="Notifications Web"></div><div class="screen-name">Notifications</div></div>
             </div>
         </div>
 
         <div class="breakpoint-row fade-in">
             <div class="breakpoint-label">
-                <span class="breakpoint-badge">📱 Tablet View</span>
+                <span class="breakpoint-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Tablet View</span>
                 <span class="breakpoint-desc">Adapted layout for tablet screen sizes</span>
                 <span class="breakpoint-line"></span>
             </div>
             <div class="screens-row">
-                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-login.png" alt="Login Tablet"></div><div class="screen-name">Login</div></div>
-                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-dashboard.png" alt="Dashboard Tablet"></div><div class="screen-name">Dashboard</div></div>
-                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-transactions.png" alt="Transactions Tablet"></div><div class="screen-name">Transactions</div></div>
-                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-notifications.png" alt="Notifications Tablet"></div><div class="screen-name">Notifications</div></div>
+                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-login.webp" alt="Login Tablet"></div><div class="screen-name">Login</div></div>
+                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-dashboard.webp" alt="Dashboard Tablet"></div><div class="screen-name">Dashboard</div></div>
+                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-transactions.webp" alt="Transactions Tablet"></div><div class="screen-name">Transactions</div></div>
+                <div class="screen-card"><div class="frame-tablet"><img src="images/tablet-notifications.webp" alt="Notifications Tablet"></div><div class="screen-name">Notifications</div></div>
             </div>
         </div>
 
         <div class="breakpoint-row fade-in">
             <div class="breakpoint-label">
-                <span class="breakpoint-badge">📲 Phone View</span>
+                <span class="breakpoint-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Phone View</span>
                 <span class="breakpoint-desc">Mobile layout with collapsed sidebar</span>
                 <span class="breakpoint-line"></span>
             </div>
             <div class="screens-row">
-                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-login.png" alt="Login Phone"></div></div><div class="screen-name">Login</div></div>
-                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-dashboard.png" alt="Dashboard Phone"></div></div><div class="screen-name">Dashboard</div></div>
-                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-transactions.png" alt="Transactions Phone"></div></div><div class="screen-name">Transactions</div></div>
-                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-notifications.png" alt="Notifications Phone"></div></div><div class="screen-name">Notifications</div></div>
+                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-login.webp" alt="Login Phone"></div></div><div class="screen-name">Login</div></div>
+                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-dashboard.webp" alt="Dashboard Phone"></div></div><div class="screen-name">Dashboard</div></div>
+                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-transactions.webp" alt="Transactions Phone"></div></div><div class="screen-name">Transactions</div></div>
+                <div class="screen-card"><div class="frame-phone-wrap"><div class="frame-phone"><img src="images/phone-notifications.webp" alt="Notifications Phone"></div></div><div class="screen-name">Notifications</div></div>
             </div>
         </div>
     </div>
@@ -681,13 +487,6 @@
     <p style="text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);color:#808080;">&copy; 2026 Theresa Onochieumeh</p>
 </footer>
 
-<script>
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    document.addEventListener('DOMContentLoaded', function() {
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-    });
-</script>
+<script src="js/management-console-webapp.js"></script>
 </body>
 </html>

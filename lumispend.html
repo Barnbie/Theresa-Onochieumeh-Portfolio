@@ -5,1088 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lumispend - Expense Tracker App Case Study | Theresa Onochieumeh</title>
     <link href="https://fonts.googleapis.com/css2?family=Martel+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Martel Sans', 'Segoe UI', sans-serif;
-            background: #ffffff;
-            color: #1a1a1a;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        /* Navigation - Dark theme matching work.html */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem 5%;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #ff1493, #1e3a8a);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-        }
-        
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 3rem;
-        }
-        
-        nav a {
-            color: #ffffff;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-        
-        nav a:hover, nav a.active {
-            color: #ff1493;
-        }
-        
-        /* Hero Section */
-        .hero {
-            padding: 120px 5% 80px;
-            background: linear-gradient(135deg, #0024CA 0%, #02C0B0 50%, #FF1097 100%);
-            color: white;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
-            opacity: 0.5;
-        }
-        
-        .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            font-weight: 800;
-            letter-spacing: -2px;
-        }
-        
-        .hero p {
-            font-size: 1.4rem;
-            margin-bottom: 3rem;
-            opacity: 0.95;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .project-meta {
-            display: flex;
-            justify-content: center;
-            gap: 4rem;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-        
-        .meta-item {
-            text-align: center;
-        }
-        
-        .meta-label {
-            font-size: 0.9rem;
-            opacity: 0.8;
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        
-        .meta-value {
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-        
-        /* Hero Image */
-        .hero-image {
-            margin-top: 4rem;
-            padding: 0 5%;
-        }
-        
-        .placeholder-hero {
-            width: 100%;
-            max-width: 1200px;
-            height: 600px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            border: 2px dashed rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
-        }
-        
-        /* Content Sections */
-        .content-section {
-            padding: 100px 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: #FF1493;
-            font-weight: 700;
-            letter-spacing: -1px;
-        }
-        
-        .section-subtitle {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 3rem;
-            max-width: 800px;
-            line-height: 1.8;
-        }
-        
-        /* Overview Section */
-        .overview-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-        
-        .overview-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-            padding: 2.5rem;
-            border-radius: 20px;
-            border-left: 4px solid #FF1493;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s;
-        }
-        
-        .overview-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.1);
-        }
-        
-        .overview-card h3 {
-            color: #FF1493;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-        
-        .overview-card p {
-            color: #555;
-            line-height: 1.8;
-        }
-        
-        /* Design Goals */
-        .design-goals {
-            padding: 100px 5%;
-            background: #f8f9fa;
-        }
-        
-        .goals-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .goals-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-        
-        .goal-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s;
-            border: 2px solid transparent;
-        }
-        
-        .goal-card:hover {
-            border-color: #FF1493;
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.15);
-        }
-        
-        .goal-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #0024CA 0%, #02C0B0 50%, #FF1097 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2.5rem;
-        }
-        
-        .goal-card h3 {
-            color: #FF1493;
-            margin-bottom: 1rem;
-            font-size: 1.4rem;
-            font-weight: 700;
-        }
-        
-        .goal-card p {
-            color: #555;
-            line-height: 1.8;
-        }
-        
-        /* Design Process */
-        .design-process {
-            padding: 100px 5%;
-            background: white;
-        }
-        
-        .process-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .process-placeholder {
-            width: 100%;
-            max-width: 1200px;
-            height: 500px;
-            margin: 3rem auto;
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            gap: 1rem;
-        }
-        
-        .process-placeholder span {
-            font-size: 1rem;
-            color: #bbb;
-        }
-        
-        /* Challenge & Solution */
-        .challenge-solution {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            padding: 100px 5%;
-        }
-        
-        .challenge-solution-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 4rem;
-        }
-        
-        .challenge-box, .solution-box {
-            background: white;
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .challenge-box h2, .solution-box h2 {
-            color: #FF1493;
-            margin-bottom: 1.5rem;
-            font-size: 2.5rem;
-        }
-        
-        .challenge-box p, .solution-box p {
-            color: #555;
-            line-height: 1.9;
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .challenge-box ul, .solution-box ul {
-            margin-top: 1.5rem;
-            list-style: none;
-        }
-        
-        .challenge-box li, .solution-box li {
-            padding: 0.8rem 0;
-            padding-left: 2rem;
-            position: relative;
-            color: #555;
-            line-height: 1.7;
-        }
-        
-        .challenge-box li::before {
-            content: '✗';
-            position: absolute;
-            left: 0;
-            color: #ff4757;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-        
-        .solution-box li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: #FF1493;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-        
-        /* User Personas */
-        .user-personas {
-            padding: 100px 5%;
-            background: white;
-        }
-        
-        .personas-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .personas-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-        
-        .persona-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-            border-radius: 20px;
-            padding: 3rem;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            border: 1px solid #e9ecef;
-        }
-        
-        .persona-header {
-            display: flex;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            align-items: center;
-        }
-        
-        .persona-image {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #0024CA 0%, #02C0B0 50%, #FF1097 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            flex-shrink: 0;
-        }
-        
-        .persona-info h3 {
-            color: #FF1493;
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-        }
-        
-        .persona-info .persona-role {
-            color: #666;
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-        
-        .persona-info .persona-meta {
-            color: #999;
-            font-size: 0.95rem;
-        }
-        
-        .persona-section {
-            margin-top: 2rem;
-        }
-        
-        .persona-section h4 {
-            color: #0024CA;
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .persona-section h4::before {
-            content: '';
-            width: 4px;
-            height: 20px;
-            background: #0024CA;
-            border-radius: 2px;
-        }
-        
-        .persona-section ul {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .persona-section li {
-            padding: 0.6rem 0;
-            padding-left: 1.5rem;
-            position: relative;
-            color: #555;
-            line-height: 1.7;
-        }
-        
-        .persona-section li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: #FF1493;
-            font-weight: bold;
-            font-size: 1.5rem;
-        }
-        
-        .persona-quote {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin-top: 1.5rem;
-            border-left: 4px solid #FF1493;
-            font-style: italic;
-            color: #666;
-            line-height: 1.8;
-        }
-        
-        /* Empathy Mapping */
-        .empathy-mapping {
-            padding: 100px 5%;
-            background: #f8f9fa;
-        }
-        
-        .empathy-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .empathy-map {
-            background: white;
-            border-radius: 20px;
-            padding: 3rem;
-            margin-top: 3rem;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-        }
-        
-        .empathy-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-        
-        .empathy-header h3 {
-            color: #FF1493;
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-        }
-        
-        .empathy-header p {
-            color: #666;
-        }
-        
-        .empathy-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
-            gap: 2rem;
-            position: relative;
-            min-height: 600px;
-        }
-        
-        .empathy-center-image {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #0024CA 0%, #02C0B0 50%, #FF1097 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.3);
-            border: 8px solid white;
-            z-index: 10;
-        }
-        
-        .empathy-quadrant {
-            background: #f8f9fa;
-            padding: 2rem;
-            border-radius: 15px;
-            border: 2px solid #e9ecef;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .empathy-quadrant.says {
-            grid-column: 1;
-            grid-row: 1;
-        }
-        
-        .empathy-quadrant.thinks {
-            grid-column: 2;
-            grid-row: 1;
-        }
-        
-        .empathy-quadrant.does {
-            grid-column: 1;
-            grid-row: 2;
-        }
-        
-        .empathy-quadrant.feels {
-            grid-column: 2;
-            grid-row: 2;
-        }
-        
-        .empathy-quadrant h4 {
-            margin-bottom: 1.5rem;
-            font-size: 1.3rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .empathy-quadrant.says h4 { color: #FF1493; }
-        .empathy-quadrant.thinks h4 { color: #0024CA; }
-        .empathy-quadrant.does h4 { color: #ff6b6b; }
-        .empathy-quadrant.feels h4 { color: #ffa502; }
-        
-        .empathy-quadrant ul {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .empathy-quadrant li {
-            padding: 0.6rem 0;
-            color: #555;
-            line-height: 1.6;
-            padding-left: 1.5rem;
-            position: relative;
-            font-size: 0.95rem;
-        }
-        
-        .empathy-quadrant li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: #999;
-        }
-        
-        /* User Flow Section */
-        .user-flow {
-            padding: 100px 5%;
-            background: white;
-        }
-        
-        .flow-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .placeholder-flow {
-            width: 100%;
-            height: 550px;
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            border-radius: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-        }
-        
-        .flow-description {
-            max-width: 800px;
-            margin: 2rem auto;
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
-        
-        .flow-description h3 {
-            color: #FF1493;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-        
-        .flow-description p {
-            color: #555;
-            line-height: 1.8;
-        }
-        
-        /* Design System */
-        .design-system {
-            padding: 100px 5%;
-            background: #f8f9fa;
-        }
-        
-        .design-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .colors-section, .typography-section {
-            margin: 4rem 0;
-        }
-        
-        .colors-section h3, .typography-section h3 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: #1a1a1a;
-            position: relative;
-            padding-bottom: 1rem;
-            font-weight: 700;
-        }
-        
-        .colors-section h3::after, .typography-section h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(135deg, #0024CA 0%, #02C0B0 50%, #FF1097 100%);
-            border-radius: 2px;
-        }
-        
-        .colors-section > p, .typography-section > p {
-            color: #666;
-            margin-bottom: 2rem;
-            font-size: 1.1rem;
-        }
-        
-        .colors-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .color-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s;
-        }
-        
-        .color-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
-        }
-        
-        .color-preview {
-            height: 150px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-        
-        .color-info {
-            padding: 1.5rem;
-            text-align: center;
-        }
-        
-        .color-name {
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: #1a1a1a;
-            font-size: 1.1rem;
-        }
-        
-        .color-usage {
-            color: #666;
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-        }
-        
-        .typography-showcase {
-            background: white;
-            padding: 3rem;
-            border-radius: 15px;
-            margin-top: 2rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            font: poppins;
-        }
-        
-        /* Key Features */
-        .key-features {
-            padding: 100px 5%;
-            background: white;
-        }
-        
-        .features-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .feature-item {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            margin-bottom: 6rem;
-            align-items: center;
-        }
-        
-        .feature-item:nth-child(even) {
-            direction: rtl;
-        }
-        
-        .feature-item:nth-child(even) > * {
-            direction: ltr;
-        }
-        
-        .feature-text h3 {
-            font-size: 2rem;
-            color: #FF1493;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-        
-        .feature-text p {
-            color: #555;
-            line-height: 1.8;
-            font-size: 1.1rem;
-        }
-        
-        .placeholder-feature {
-            width: 100%;
-            height: 600px;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-        }
-        
-        /* UI Screens */
-        .ui-screens {
-            padding: 100px 5%;
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-        }
-        
-        .screens-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        
-        .screens-category {
-            margin-bottom: 5rem;
-        }
-        
-        .screens-category h3 {
-            font-size: 2rem;
-            color: #FF1493;
-            margin-bottom: 2rem;
-            text-align: center;
-            font-weight: 700;
-        }
-        
-        .screens-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-        
-        .screen-card {
-            background: #e4f0ff;
-            border-radius: 15px;
-            padding: 1.5rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-        
-        .screen-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .placeholder-screen {
-            width: 100%;
-            height: 600px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-        }
-        
-        .screen-name {
-            text-align: center;
-            font-weight: 600;
-            color: #1a1a1a;
-        }
-        
-        /* Outcomes */
-        .outcomes {
-            padding: 100px 5%;
-            background: white;
-        }
-        
-        .outcomes-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        .outcomes-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin: 4rem 0;
-        }
-        
-        .outcome-stat {
-            padding: 2rem;
-        }
-        
-        .outcome-number {
-            font-size: 4rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #0024CA 0%, #02C0B0 50%, #FF1097 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
-        }
-        
-        .outcome-label {
-            color: #555;
-            font-size: 1.1rem;
-        }
-        
-        .reflection {
-            background: #f8f9fa;
-            padding: 3rem;
-            border-radius: 20px;
-            margin-top: 4rem;
-            border-left: 4px solid #FF1493;
-            text-align: left;
-        }
-        
-        .reflection h3 {
-            color: #FF1493;
-            margin-bottom: 1.5rem;
-            font-size: 2rem;
-            font-weight: 700;
-        }
-        
-        .reflection p {
-            color: #555;
-            line-height: 1.9;
-            font-size: 1.1rem;
-        }
-        
-        /* CTA Section */
-        .cta-section {
-            padding: 80px 5%;
-            background: linear-gradient(135deg, #0024CA 0%, #02C0B0 50%, #FF1097 100%);;
-            color: white;
-            text-align: center;
-        }
-        
-        .cta-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .cta-section h2 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-        
-        .cta-section p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.95;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .btn {
-            padding: 1.2rem 3rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s;
-            display: inline-block;
-        }
-        
-        .btn-primary {
-            background: white;
-            color: #FF1493;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-        
-        .btn-secondary:hover {
-            background: white;
-            color: #FF1493;
-        }
-        
-        /* Footer - Matching work.html */
-        footer {
-            padding: 3rem 5%;
-            background: #111111;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-        }
-        
-        .footer-section h3 {
-            color: #ff1493;
-            margin-bottom: 1rem;
-        }
-        
-        .footer-section p {
-            color: #808080;
-        }
-        
-        .footer-section a {
-            color: #808080;
-            text-decoration: none;
-            display: block;
-            margin-bottom: 0.5rem;
-            transition: color 0.3s;
-        }
-        
-        .footer-section a:hover {
-            color: #ff1493;
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-            
-            .challenge-solution-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .personas-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .feature-item {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            
-            .feature-item:nth-child(even) {
-                direction: ltr;
-            }
-            
-            nav ul {
-                gap: 1.5rem;
-            }
-            
-            .empathy-grid {
-                grid-template-columns: 1fr;
-                grid-template-rows: auto;
-                min-height: auto;
-            }
-            
-            .empathy-center-image {
-                position: relative;
-                top: auto;
-                left: auto;
-                transform: none;
-                margin: 2rem auto;
-            }
-            
-            .empathy-quadrant.says,
-            .empathy-quadrant.thinks,
-            .empathy-quadrant.does,
-            .empathy-quadrant.feels {
-                grid-column: 1;
-                grid-row: auto;
-            }
-        }
-        
-        /* Fade in animation */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
-</head>
+    <link rel="stylesheet" href="css/case-study-lg.css">
+    <link rel="stylesheet" href="css/lumispend.css">
+<script>if(location.search.indexOf('embed=1')>-1){var st=document.createElement('style');st.textContent='nav,footer,header.site,.mobile-menu{display:none!important}body{padding-top:0!important;margin-top:0!important}';document.head.appendChild(st);document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){if(/^(index|work|about|contact)\.html/.test(a.getAttribute('href')))a.style.display='none'})})}</script><style>.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;display:inline-block}</style></head></head>
 <body>
     <!-- Navigation -->
     <nav>
@@ -1128,7 +49,7 @@
         </div>
         
         <div class="hero-image">
-            <div class="placeholder-hero"><img src="images/lumispend-hero.png" alt="lumispend hero" class="placeholder-hero"></div>
+            <div class="placeholder-hero"><img src="images/lumispend-hero.webp" alt="lumispend hero" class="placeholder-hero"></div>
         </div>
     </section>
 
@@ -1163,25 +84,25 @@
             
             <div class="goals-grid">
                 <div class="goal-card fade-in">
-                    <div class="goal-icon">⚡</div>
+                    <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                     <h3>Eliminate Data Entry Friction</h3>
                     <p>Design input methods that take seconds, not minutes. Voice entry and receipt scanning should feel faster than buying the item itself.</p>
                 </div>
                 
                 <div class="goal-card fade-in">
-                    <div class="goal-icon">🎯</div>
+                    <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
                     <h3>Make Tracking Addictive</h3>
                     <p>Create an experience so smooth and rewarding that users actually want to track expenses rather than avoiding it.</p>
                 </div>
                 
                 <div class="goal-card fade-in">
-                    <div class="goal-icon">📊</div>
+                    <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
                     <h3>Provide Actionable Insights</h3>
                     <p>Transform raw data into clear, visual insights that help users understand and improve their spending patterns.</p>
                 </div>
                 
                 <div class="goal-card fade-in">
-                    <div class="goal-icon">🌓</div>
+                    <div class="goal-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
                     <h3>Comfort in Every Light</h3>
                     <p>Offer both light and dark modes to ensure comfortable use in any lighting condition, day or night.</p>
                 </div>
@@ -1195,7 +116,7 @@
             <h2 class="section-title">Design Process</h2>
             <p class="section-subtitle">A user-centered approach from problem discovery to solution implementation.</p>
             
-            <div class="process-placeholder"><img src="images/design-process-lumispend.PNG" alt="design process" class="process-placeholder"></div>
+            <div class="process-placeholder"><img src="images/design-process-lumispend.webp" alt="design process" class="process-placeholder"></div>
                 Design Process 
                 <span>(Research → Define → Ideate → Wireframe → Design → Iterate → Prototype → Test)</span>
             </div>
@@ -1242,7 +163,7 @@
                 <!-- Persona 1: Primary User -->
                 <div class="persona-card fade-in">
                     <div class="persona-header">
-                        <div class="persona-image">👨‍💼</div>
+                        <div class="persona-image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>‍<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
                         <div class="persona-info">
                             <h3>David Okafor</h3>
                             <div class="persona-role">Ambitious Professional</div>
@@ -1289,7 +210,7 @@
                 <!-- Persona 2: Primary User -->
                 <div class="persona-card fade-in">
     <div class="persona-header">
-        <div class="persona-image">👩‍🎓</div>
+        <div class="persona-image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>‍<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
         <div class="persona-info">
             <h3>Ngozi Okafor</h3>
             <div class="persona-role">Budget-Conscious Student</div>
@@ -1350,10 +271,10 @@
                 
                 <div class="empathy-grid">
                     <!-- Center Image - Placeholder for persona photo -->
-                    <div class="empathy-center-image">👨‍💼</div>
+                    <div class="empathy-center-image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>‍<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
                     
                     <div class="empathy-quadrant says">
-                        <h4>💬 Says</h4>
+                        <h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Says</h4>
                         <ul>
                             <li>"I need to save more money"</li>
                             <li>"Where does my salary go every month?"</li>
@@ -1364,7 +285,7 @@
                     </div>
                     
                     <div class="empathy-quadrant thinks">
-                        <h4>💭 Thinks</h4>
+                        <h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg> Thinks</h4>
                         <ul>
                             <li>I'm probably spending more than I realize</li>
                             <li>If only there was an easier way to track</li>
@@ -1375,7 +296,7 @@
                     </div>
                     
                     <div class="empathy-quadrant does">
-                        <h4>🏃 Does</h4>
+                        <h4><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Does</h4>
                         <ul>
                             <li>Checks bank balance multiple times daily</li>
                             <li>Downloads expense apps but abandons them quickly</li>
@@ -1386,7 +307,7 @@
                     </div>
                     
                     <div class="empathy-quadrant feels">
-                        <h4>❤️ Feels</h4>
+                        <h4> Feels</h4>
                         <ul>
                             <li>Anxious about not hitting savings goals</li>
                             <li>Overwhelmed by financial management tools</li>
@@ -1406,7 +327,7 @@
             <h2 class="section-title">User Flow</h2>
             <p class="section-subtitle">Seamless journey from onboarding to daily expense tracking with multiple input methods.</p>
             
-            <div class="placeholder-flow"><img src="images/userflow-lumispend.png" alt="user flow lumi spend" class="placeholder-flow"></div>
+            <div class="placeholder-flow"><img src="images/userflow-lumispend.webp" alt="user flow lumi spend" class="placeholder-flow"></div>
                 <div class="flow-description">
                 <h3>User Journey Highlights:</h3>
                 <p>
@@ -1526,7 +447,7 @@
                     <p>The game-changing feature that makes Lumispend different. Simply speak your transaction naturally - "I spent 5000 naira on groceries at Shoprite today" - and AI extracts amount, category, merchant, and date automatically. The system processes your voice, validates the data, then presents a pre-filled form for quick confirmation. No typing required.</p>
                 </div>
                 <div>
-                    <div class="placeholder-feature"><img src="images/voice-entry.png" alt="voice entry" class="placeholder-feature"></div>
+                    <div class="placeholder-feature"><img src="images/voice-entry.webp" alt="voice entry" class="placeholder-feature"></div>
                 </div>
             </div>
             
@@ -1536,7 +457,7 @@
                     <p>Turn paper receipts into digital records instantly. Point your camera at any receipt and OCR technology extracts merchant name, purchase amount, date, and even individual items. Perfect for post-shopping logging without manual typing. The AI automatically categorizes based on merchant recognition.</p>
                 </div>
                 <div>
-                    <div class="placeholder-feature"><img src="images/receipt-scan.png" alt="receipt scan" class="placeholder-feature"></div>
+                    <div class="placeholder-feature"><img src="images/receipt-scan.webp" alt="receipt scan" class="placeholder-feature"></div>
                 </div>
             </div>
             
@@ -1546,7 +467,7 @@
                     <p>View your spending history two ways. Detailed List shows every transaction with category icons, amounts (color-coded red for expenses, green for income), and timestamps. Calendar View displays a monthly calendar with date highlighting - pink for expenses, blue for income, yellow for mixed days. Tap any date to see that day's transactions below.</p>
                 </div>
                 <div>
-                    <div class="placeholder-feature"><img src="images/transaction-view.png" alt="transaction view" class="placeholder-feature"></div>
+                    <div class="placeholder-feature"><img src="images/transaction-view.webp" alt="transaction view" class="placeholder-feature"></div>
                 </div>
             </div>
             
@@ -1556,7 +477,7 @@
                     <p>Home screen displays category chips (Food, Transport, Shopping, etc.) at the top. Tap any category to instantly filter all transactions showing only that spending type. The balance card shows current balance, total expenses, and income at a glance. Budget progress bars visualize monthly spending limits with percentage indicators.</p>
                 </div>
                 <div>
-                    <div class="placeholder-feature"><img src="images/category-filter.png" alt="category-filter" class="placeholder-feature"></div>
+                    <div class="placeholder-feature"><img src="images/category-filter.webp" alt="category-filter" class="placeholder-feature"></div>
                 </div>
             </div>
             
@@ -1566,7 +487,7 @@
                     <p>Full light and dark mode support with beautiful gradient accents that work in both themes. Dark mode features the signature pink-to-purple gradient against deep backgrounds, perfect for late-night expense logging. Light mode offers a clean, professional look for daytime use. Switch instantly in settings.</p>
                 </div>
                 <div>
-                    <div class="placeholder-feature"><img src="images/theme-mode.png" alt="theme-mode" class="placeholder-feature"></div>
+                    <div class="placeholder-feature"><img src="images/theme-mode.webp" alt="theme-mode" class="placeholder-feature"></div>
                 </div>
             </div>
         </div>
@@ -1582,19 +503,19 @@
                 <h3>Home & Transaction Management (Dark Mode)</h3>
                 <div class="screens-grid">
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/home-dark.png" alt="home dark" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/home-dark.webp" alt="home dark" class="placeholder-screen"></div>
                         <div class="screen-name">Home Dark</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/category-dark.png" alt="category dark" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/category-dark.webp" alt="category dark" class="placeholder-screen"></div>
                         <div class="screen-name">Categories Dark</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/transactions-dark.png" alt="transactions dark" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/transactions-dark.webp" alt="transactions dark" class="placeholder-screen"></div>
                         <div class="screen-name">Transactions Dark</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/calender-dark.png" alt="calender dark" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/calender-dark.webp" alt="calender dark" class="placeholder-screen"></div>
                         <div class="screen-name">Calendar Dark</div>
                     </div>
                 </div>
@@ -1604,19 +525,19 @@
                 <h3>AI Input Methods (Dark Mode)</h3>
                 <div class="screens-grid">
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/add-transaction.png" alt="add transaction" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/add-transaction.webp" alt="add transaction" class="placeholder-screen"></div>
                         <div class="screen-name">Add Transaction</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/voice-input.png" alt="voice input" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/voice-input.webp" alt="voice input" class="placeholder-screen"></div>
                         <div class="screen-name">Voice Input</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/scan-receipt.png" alt="scan receipt" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/scan-receipt.webp" alt="scan receipt" class="placeholder-screen"></div>
                         <div class="screen-name">Receipt Scan</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/manual-form.png" alt="manual form" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/manual-form.webp" alt="manual form" class="placeholder-screen"></div>
                         <div class="screen-name">Manual Form</div>
                     </div>
                 </div>
@@ -1626,19 +547,19 @@
                 <h3>Statistics & Settings (Light Mode)</h3>
                 <div class="screens-grid">
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/statistics.png" alt="statistics" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/statistics.webp" alt="statistics" class="placeholder-screen"></div>
                         <div class="screen-name">Statistics</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/settings.png" alt="settings" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/settings.webp" alt="settings" class="placeholder-screen"></div>
                         <div class="screen-name">Settings</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/budget.png" alt="budget" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/budget.webp" alt="budget" class="placeholder-screen"></div>
                         <div class="screen-name">Budget Setup</div>
                     </div>
                     <div class="screen-card">
-                        <div class="placeholder-screen"><img src="images/currency.png" alt="currency" class="placeholder-screen"></div>
+                        <div class="placeholder-screen"><img src="images/currency.webp" alt="currency" class="placeholder-screen"></div>
                         <div class="screen-name">Currency</div>
                     </div>
                 </div>
@@ -1718,25 +639,6 @@
         <p style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: #808080;">&copy; 2026 Theresa Onochieumeh</p>
     </footer>
 
-    <script>
-        // Scroll Animation
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-        
-        document.addEventListener('DOMContentLoaded', function() {
-            const fadeElements = document.querySelectorAll('.fade-in');
-            fadeElements.forEach(el => observer.observe(el));
-        });
-    </script>
+    <script src="js/case-study-lg.js"></script>
 </body>
 </html>
